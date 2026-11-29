@@ -2,10 +2,16 @@
 # Build llama.cpp from a release tag with CUDA for the RTX 5060 Ti (compute capability 12.0).
 #
 #   scripts/build-llamacpp.sh [tag]        default: v1.0.0
+#   LLAMA_CPP_URL=https://github.com/<org>/llama.cpp.git LLAMA_CPP_SET_CURRENT=0 scripts/build-llamacpp.sh <tag>
+#                                           a fork's tag, without touching ~/llama.cpp/current
+#   LLAMA_CPP_CMAKE_ARGS='-DLLAMA_USE_PREBUILT_UI=OFF' ...   extra cmake arguments (recorded in build-info.txt);
+#                                           that one builds llama-server without the web UI, for a fork whose
+#                                           build number has no prebuilt UI (the 'latest' fallback fails validation)
 #
 # Runs as the user, needs the CUDA toolchain from docs/stack.md (installed by hand) and installs nothing
 # outside ~/llama.cpp: source in <tag>/src, build in <tag>/build, what was built in
-# <tag>/build-info.txt, and ~/llama.cpp/current -> <tag> after a successful build.
+# <tag>/build-info.txt, and ~/llama.cpp/current -> <tag> after a successful build (unless
+# LLAMA_CPP_SET_CURRENT=0, so a fork built for a test never replaces the stock build that services run).
 # The binaries run from <tag>/build/bin (RPATH), never from /usr/local, so they cannot pick
 # up Ollama's ggml libraries or the other way round.
 #
@@ -16,7 +22,9 @@ tag=${1:-v1.0.0}
 root=${LLAMA_CPP_ROOT:-$HOME/llama.cpp}
 dir=$root/$tag
 cuda=/usr/local/cuda-13.0
-url=https://github.com/ggml-org/llama.cpp.git
+url=${LLAMA_CPP_URL:-https://github.com/ggml-org/llama.cpp.git}
+set_current=${LLAMA_CPP_SET_CURRENT:-1}
+read -r -a extra_cmake <<< "${LLAMA_CPP_CMAKE_ARGS:-}"
 
 [[ -x $cuda/bin/nvcc ]] || { echo "missing $cuda/bin/nvcc: install the toolchain first (docs/stack.md)" >&2; exit 1; }
 [[ ! -e $dir ]] || { echo "$dir exists; remove it to rebuild" >&2; exit 1; }
@@ -39,7 +47,8 @@ cmake -S "$dir/src" -B "$dir/build" -G Ninja \
   -DLLAMA_BUILD_IS_DEV="$dev" \
   -DGGML_CUDA=ON \
   -DCMAKE_CUDA_COMPILER="$cuda/bin/nvcc" \
-  -DCMAKE_CUDA_ARCHITECTURES=120
+  -DCMAKE_CUDA_ARCHITECTURES=120 \
+  "${extra_cmake[@]}"
 cmake --build "$dir/build" -j "$(nproc)"
 
 bin=$dir/build/bin
@@ -48,11 +57,11 @@ cudalib=$(find "$dir/build" -name 'libggml-cuda.so*' -type f | head -n1)
 set +e
 {
   echo "== date";      date -u
-  echo "== source";    git -C "$dir/src" describe --tags; git -C "$dir/src" rev-parse HEAD
+  echo "== source";    echo "$url"; echo "extra cmake args: ${LLAMA_CPP_CMAKE_ARGS:-none}"; git -C "$dir/src" describe --tags; git -C "$dir/src" rev-parse HEAD
                        echo "build number (commit count): $(git -C "$dir/src" rev-list --count HEAD)"
   echo "== toolchain"; "$cuda/bin/nvcc" --version | tail -n2; cmake --version | head -n1; gcc --version | head -n1
   echo "== packages";  dpkg-query -W -f '${Package} ${Version}\n' \
-                         cuda-nvcc-13-0 libcublas-dev-13-0 libnccl2 nvidia-driver-580-server-open
+                         cuda-nvcc-13-0 libcublas-dev-13-0 libnccl2 'nvidia-driver-*-open'
   echo "== cmake";     grep -E '^(CMAKE_BUILD_TYPE|CMAKE_CUDA_ARCHITECTURES|GGML_CUDA[A-Z_]*|GGML_NATIVE|LLAMA_BUILD_IS_DEV|LLAMA_[A-Z_]*UI[A-Z_]*|[A-Z_]*NCCL[A-Z_]*):' \
                          "$dir/build/CMakeCache.txt"
   echo "== gpu code in $(basename "$cudalib")"
@@ -63,5 +72,9 @@ set +e
 } > "$dir/build-info.txt" 2>&1
 set -e
 
-ln -sfn "$tag" "$root/current"
+if [[ $set_current == 1 ]]; then
+  ln -sfn "$tag" "$root/current"
+else
+  echo "== $root/current not changed (LLAMA_CPP_SET_CURRENT=0): $(readlink "$root/current")" >> "$dir/build-info.txt"
+fi
 cat "$dir/build-info.txt"

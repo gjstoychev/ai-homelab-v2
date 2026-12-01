@@ -1,0 +1,11 @@
+profile,port,processes,vmrss_mib,rss_anon_mib,rss_file_mib,rss_shmem_mib,host_mem_available_mib
+f1,8102,llama-server,2691,1921,510,260,50982
+f1,8101,VLLM::EngineCor+python3+vllm,5704,3942,1110,652,50982
+f2,8102,llama-server,2790,1890,511,390,50869
+f2,8101,VLLM::EngineCor+python3+vllm,5704,3943,1110,652,50869
+f3,8102,llama-server,4683,1806,567,2310,56012
+f4,8102,VLLM::EngineCor+VLLM::Worker_TP+python3+vllm,11732,9217,2439,76,50804
+f5,8102,basalt+python,6063,2130,242,3691,54268
+f6,8102,basalt+python,46845,45520,202,1123,6877
+f7,8102,python+strata-host,54120,44401,348,9372,5424
+f8,8102,llama-server,42853,951,236,41666,16756

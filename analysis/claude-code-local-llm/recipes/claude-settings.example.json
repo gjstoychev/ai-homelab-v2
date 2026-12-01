@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls *)", "Bash(cat *)", "Bash(head *)", "Bash(tail *)", "Bash(grep *)", "Bash(find *)", "Bash(stat *)",
+      "Bash(df *)", "Bash(du *)", "Bash(ps *)", "Bash(ss *)", "Bash(free *)", "Bash(uptime *)", "Bash(nvidia-smi *)",
+      "Bash(journalctl *)", "Bash(systemctl status *)", "Bash(git status *)", "Bash(git log *)", "Bash(git diff *)",
+      "Bash(wc *)", "Bash(sort *)", "Bash(uniq *)", "Bash(cut *)"
+    ],
+    "ask": ["Bash(rm *)", "Bash(rmdir *)", "Bash(mv *)", "Bash(cp *)", "Bash(sed -i *)", "Bash(truncate *)"],
+    "deny": ["WebSearch", "WebFetch"]
+  }
+}

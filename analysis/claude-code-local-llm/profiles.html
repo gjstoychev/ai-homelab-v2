@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formula Stack Profiles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one wide reference table (sticky profile column, scrolls sideways on its own), a depth table and notes below. */
+:root {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --fg: #18202b;
+  --muted: #5b6676;
+  --line: #d9dee6;
+  --accent: #2f5fd0;
+  --gpu0: #2f5fd0;
+  --gpu1: #c7781a;
+  --track: #e6eaf0;
+  --ok: #1f7a4d;
+  --ok-bg: #e3f3ea;
+  --bad: #b3261e;
+  --bad-bg: #fbe7e5;
+  --mid: #8a5a00;
+  --mid-bg: #fbf0d9;
+  --row-hi: #edf2fd;
+  --f-display: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-data: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11151c; --surface: #181e27; --fg: #e4e9f1; --muted: #98a3b3; --line: #2b3441;
+    --accent: #7ea2ff; --gpu0: #7ea2ff; --gpu1: #f0a64a; --track: #26303d;
+    --ok: #6fd3a0; --ok-bg: #173226; --bad: #ff8a80; --bad-bg: #3a1c1a; --mid: #f2c46b; --mid-bg: #33280f;
+    --row-hi: #1d2840; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11151c; --surface: #181e27; --fg: #e4e9f1; --muted: #98a3b3; --line: #2b3441;
+  --accent: #7ea2ff; --gpu0: #7ea2ff; --gpu1: #f0a64a; --track: #26303d;
+  --ok: #6fd3a0; --ok-bg: #173226; --bad: #ff8a80; --bad-bg: #3a1c1a; --mid: #f2c46b; --mid-bg: #33280f;
+  --row-hi: #1d2840; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 15px; line-height: 1.5; padding-inline: 16px; padding-block: 28px 48px; }
+.wrap { max-width: 1500px; margin: 0 auto; display: grid; gap: 28px; }
+header { display: grid; gap: 6px; max-width: 72ch; }
+.eyebrow { font-family: var(--f-data); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--f-display); font-weight: 600; font-size: 22px; margin: 0 0 10px; text-wrap: balance; }
+p { margin: 0; }
+.lede { color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; color: var(--muted); align-items: center; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
+.tick { width: 2px; height: 12px; display: inline-block; }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 13.5px; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+thead th { font-family: var(--f-data); font-weight: 600; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); background: var(--surface); position: sticky; top: 0; z-index: 2; white-space: nowrap; }
+thead th.grp { text-align: center; border-bottom: 1px solid var(--line); color: var(--fg); }
+tbody tr:last-child td { border-bottom: 0; }
+.sticky { position: sticky; left: 0; background: var(--surface); z-index: 1; border-right: 1px solid var(--line); }
+thead .sticky { z-index: 3; }
+tr.default td { background: var(--row-hi); }
+tr.default td.sticky { background: var(--row-hi); }
+.pname { font-family: var(--f-display); font-weight: 700; font-size: 20px; line-height: 1; }
+.pfull { font-family: var(--f-data); font-size: 11px; color: var(--muted); white-space: nowrap; }
+.badge { font-family: var(--f-data); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+.num { font-family: var(--f-data); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sub { color: var(--muted); font-size: 12px; }
+.model { min-width: 210px; }
+.how { min-width: 190px; }
+.gpu { display: grid; gap: 4px; min-width: 130px; }
+.gbar { display: grid; grid-template-columns: 34px 1fr 36px; align-items: center; gap: 6px; font-family: var(--f-data); font-size: 11px; }
+.gbar .t { height: 8px; background: var(--track); border-radius: 4px; overflow: hidden; }
+.gbar .f { height: 100%; border-radius: 4px; }
+.ctx { min-width: 250px; display: grid; gap: 6px; }
+.cbar { position: relative; height: 14px; background: var(--track); border-radius: 3px; }
+.cbar .win { position: absolute; left: 0; top: 0; bottom: 0; background: color-mix(in srgb, var(--accent) 22%, transparent); border-radius: 3px; }
+.cbar .mk { position: absolute; top: -3px; bottom: -3px; width: 3px; border-radius: 1px; }
+.mk.cc { background: var(--accent); }
+.mk.oc { background: var(--gpu1); }
+.ctx .vals { display: flex; flex-wrap: wrap; gap: 2px 12px; font-family: var(--f-data); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.chip { display: inline-block; font-family: var(--f-data); font-size: 11.5px; padding: 2px 7px; border-radius: 10px; white-space: nowrap; }
+.chip.ok { color: var(--ok); background: var(--ok-bg); }
+.chip.mid { color: var(--mid); background: var(--mid-bg); }
+.chip.bad { color: var(--bad); background: var(--bad-bg); }
+.stack { display: grid; gap: 4px; }
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px 32px; }
+.notes > div { min-width: 0; display: grid; gap: 6px; }
+.notes h3 { font-family: var(--f-display); font-weight: 600; font-size: 17px; margin: 0; }
+.notes p { color: var(--muted); font-size: 14px; max-width: 65ch; }
+.depth { max-width: 720px; }
+.depth table td, .depth table th { white-space: nowrap; }
+footer { font-size: 12.5px; color: var(--muted); max-width: 90ch; }
+code { font-family: var(--f-data); font-size: .92em; }
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">formula · 2× RTX 5060 Ti 16 GB · i7-14700 · 64 GB RAM</div>
+    <h1>Formula stack profiles</h1>
+    <p class="lede">The stack&#39;s eight profiles: model, GPUs, speed, maximum context, and how OpenCode and Claude Code do on each. The default is f4 (highlighted).</p>
+  </header>
+
+  <section>
+    <div class="legend" aria-label="Legend">
+      <span><i class="sw" style="background:var(--gpu0)"></i>GPU0</span>
+      <span><i class="sw" style="background:var(--gpu1)"></i>GPU1</span>
+      <span><i class="sw" style="background:color-mix(in srgb, var(--accent) 22%, transparent)"></i>profile window (scale to 262K)</span>
+      <span><i class="tick" style="background:var(--accent)"></i>Claude Code compacts</span>
+      <span><i class="tick" style="background:var(--gpu1)"></i>OpenCode compacts</span>
+    </div>
+  </section>
+
+  <div class="scroll" role="region" aria-label="Profiles table" tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th class="sticky">Profile</th>
+          <th>Model and engine</th>
+          <th>GPUs</th>
+          <th>GPU load while generating</th>
+          <th>VRAM</th>
+          <th>RAM</th>
+          <th>Maximum context</th>
+          <th>Decode, t/s</th>
+          <th>Concurrent requests</th>
+          <th>Long session</th>
+          <th>Agent tasks</th>
+          <th>Answers</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+<!-- speed: start -->
+  <section><h2>Tokens per second, one agent</h2>
+    <div class="scroll"><table><thead><tr><th>Profile</th><th>One chat, prose / JSON t/s</th><th>Prompt reading, 4.3K / 32K</th><th>Longest prompt read</th><th>Decode in an agent session, t/s</th></tr></thead><tbody><tr><td><span class="num">f1</span></td><td><span class="num">54 / 102</span></td><td><span class="num">4.1 / 36 s</span></td><td><span class="num">53K in 65 s</span></td><td>–</td></tr><tr><td><span class="num">f2</span></td><td><span class="num">53 / 102</span></td><td><span class="num">4.1 / 36 s</span></td><td><span class="num">110K in 170 s</span></td><td>–</td></tr><tr><td><span class="num">f3</span></td><td><span class="num">54 / 101</span></td><td><span class="num">4.1 / 36 s</span></td><td><span class="num">225K in 511 s</span></td><td>–</td></tr><tr><td><span class="num">f4</span></td><td><span class="num">61 / 118</span></td><td><span class="num">1.4 / 13.4 s</span></td><td><span class="num">225K in 228 s</span></td><td>79 → 60 prose, 118 → 95 JSON (4K → 179K)</td></tr><tr><td><span class="num">f5</span></td><td><span class="num">47 / 124</span></td><td><span class="num">1.0 / 5.8 s</span></td><td><span class="num">225K in 94 s</span></td><td>51 below 60K, 34 above 150K</td></tr><tr><td><span class="num">f6</span></td><td><span class="num">116 / 200</span></td><td><span class="num">2.6 / 10.7 s</span></td><td><span class="num">111K in 32-37 s</span></td><td>131 up to 90K</td></tr><tr><td><span class="num">f7</span></td><td><span class="num">90 / 136</span></td><td><span class="num">2.6 / 11.1 s</span></td><td><span class="num">111K in 32 s</span></td><td>100</td></tr><tr><td><span class="num">f8</span></td><td><span class="num">50 / 50</span></td><td><span class="num">5.2 / 37.8 s</span></td><td><span class="num">111K in 131 s</span></td><td>–</td></tr></tbody></table></div>
+    <p class="sub" style="margin-top:8px">One chat: a 4.3K-token prompt, 256 tokens out, thinking off. In an agent session: the engine's own decode rate per request during the long Claude Code sessions, thinking included; f4 measured straight against vLLM at each depth. – = full Claude Code does not run there.</p></section>
+  <section><h2>Tokens per second, several at once</h2>
+    <div class="scroll"><table><thead><tr><th>Profile</th><th>Requests at once, total t/s prose/JSON: 1 · 2 · 4</th><th>Engine, slots</th><th>3 agents at once / one by one</th></tr></thead><tbody><tr><td><span class="num">f1</span></td><td><span class="num">28/38 · 33/42 · 38/45</span></td><td>llama.cpp 4</td><td><span class="num">136 / 72 s</span></td></tr><tr><td><span class="num">f2</span></td><td><span class="num">28/38 · 33/42 · 38/45</span></td><td>llama.cpp 4</td><td><span class="num">106 / 77 s</span></td></tr><tr><td><span class="num">f3</span></td><td><span class="num">29/38 · 32/42 · 37/45</span></td><td>llama.cpp 4</td><td><span class="num">143 / 150 s</span></td></tr><tr><td><span class="num">f4</span></td><td><span class="num">48/72 · 72/100 · 73/100</span></td><td>vLLM 2</td><td><span class="num">33 / 47 s</span></td></tr><tr><td><span class="num">f5</span></td><td><span class="num">40/83 · 39/81 · 40/86</span></td><td>Basalt 1</td><td><span class="num">59 / 50 s</span></td></tr><tr><td><span class="num">f6</span></td><td><span class="num">52/66 · 53/66 · 52/66</span></td><td>Basalt 1</td><td><span class="num">50 / 45 s</span></td></tr><tr><td><span class="num">f7</span></td><td><span class="num">47/58 · 56/56 · 66/66</span></td><td>Strata 4</td><td><span class="num">62 / 55 s</span></td></tr><tr><td><span class="num">f8</span></td><td><span class="num">24/24 · 25/24 · 25/25</span></td><td>llama.cpp 1</td><td><span class="num">157 / 100 s</span></td></tr></tbody></table></div>
+    <p class="sub" style="margin-top:8px">Total tokens per second of the group with 4.3K-token prompts, prompt reading included. Three OpenCode agents with three different tasks at the same time, against the same three one after another. The JSON totals of f1–f3 were recorded for the three llama.cpp profiles together.</p></section>
+  <!-- speed: end -->
+  <section class="depth">
+    <h2>f4: speed by context depth</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Context</th><th>Prose</th><th>JSON</th><th>Prompt reading</th></tr></thead>
+        <tbody>
+          <tr><td class="num">4K</td><td class="num">79 t/s</td><td class="num">118 t/s</td><td class="num">1.3 s</td></tr>
+          <tr><td class="num">64K</td><td class="num">67 t/s</td><td class="num">109 t/s</td><td class="num">32 s</td></tr>
+          <tr><td class="num">127K</td><td class="num">64 t/s</td><td class="num">104 t/s</td><td class="num">89 s</td></tr>
+          <tr><td class="num">179K</td><td class="num">60 t/s</td><td class="num">95 t/s</td><td class="num">155 s</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sub" style="margin-top:8px">vLLM directly, 512 generated tokens, no prompt cache. Both GPUs at 100 % throughout. JSON is faster because MTP gets 4.2 tokens right per step on average, against 2.7 for prose.</p>
+  </section>
+
+
+  <section><h2>Agent tasks, three runs each (f4–f7)</h2>
+    <div class="scroll"><table><thead><tr><th>Profile</th><th>Client</th><th>Core tasks</th><th>intervals</th><th>diagnose</th><th>cleanup</th><th>hidden-paths</th><th>docs-archive</th><th>Median time (4 tasks)</th></tr></thead><tbody><tr><td><span class="num">f4</span></td><td>OpenCode</td><td><span class="num"><b>13/14</b></span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">2/3</span></td><td><span class="num">2/2</span></td><td><span class="num">3/3</span></td><td><span class="num">120 s</span></td></tr><tr><td><span class="num">f4</span></td><td>Claude Code --bare</td><td><span class="num"><b>15/15</b></span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">60 s</span></td></tr><tr><td><span class="num">f4</span></td><td>Claude Code (full)</td><td><span class="num"><b>15/15</b></span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">150 s</span></td></tr><tr><td><span class="num">f5</span></td><td>OpenCode</td><td><span class="num"><b>13/14</b></span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">2/2</span></td><td><span class="num">2/3</span></td><td><span class="num">109 s</span></td></tr><tr><td><span class="num">f5</span></td><td>Claude Code --bare</td><td><span class="num"><b>15/15</b></span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">72 s</span></td></tr><tr><td><span class="num">f5</span></td><td>Claude Code (full)</td><td><span class="num"><b>14/15</b></span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">2/3</span></td><td><span class="num">138 s</span></td></tr><tr><td><span class="num">f6</span></td><td>OpenCode</td><td><span class="num"><b>13/14</b></span></td><td><span class="num">2/3</span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">2/2</span></td><td><span class="num">3/3</span></td><td><span class="num">62 s</span></td></tr><tr><td><span class="num">f6</span></td><td>Claude Code --bare</td><td><span class="num"><b>15/15</b></span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">112 s</span></td></tr><tr><td><span class="num">f6</span></td><td>Claude Code (full)</td><td><span class="num"><b>15/15</b></span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">103 s</span></td></tr><tr><td><span class="num">f7</span></td><td>OpenCode</td><td><span class="num"><b>14/14</b></span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">2/2</span></td><td><span class="num">3/3</span></td><td><span class="num">89 s</span></td></tr><tr><td><span class="num">f7</span></td><td>Claude Code --bare</td><td><span class="num"><b>15/15</b></span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">137 s</span></td></tr><tr><td><span class="num">f7</span></td><td>Claude Code (full)</td><td><span class="num"><b>15/15</b></span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">3/3</span></td><td><span class="num">143 s</span></td></tr></tbody></table></div>
+    <p class="sub" style="margin-top:8px">Five core tasks, three runs each; OpenCode had no hidden-paths task in its first run, so 14. Time: median over the three runs of intervals, diagnose, cleanup and docs-archive together.</p></section>
+  <section><h2>search-release: right / pre-release tag / no answer</h2>
+    <div class="scroll"><table><thead><tr><th>Profile</th><th>OpenCode</th><th>Claude Code --bare</th><th>Claude Code (full)</th></tr></thead><tbody><tr><td><span class="num">f4</span></td><td><span class="num">2 / 1 / 0</span></td><td><span class="num">2 / 0 / 1</span></td><td><span class="num">3 / 0 / 0</span></td></tr><tr><td><span class="num">f5</span></td><td><span class="num">2 / 1 / 0</span></td><td><span class="num">1 / 2 / 0</span></td><td><span class="num">0 / 3 / 0</span></td></tr><tr><td><span class="num">f6</span></td><td><span class="num">0 / 1 / 2</span></td><td><span class="num">1 / 0 / 2</span></td><td><span class="num">0 / 2 / 1</span></td></tr><tr><td><span class="num">f7</span></td><td><span class="num">1 / 2 / 0</span></td><td><span class="num">0 / 1 / 2</span></td><td><span class="num">2 / 1 / 0</span></td></tr></tbody></table></div>
+    <p class="sub" style="margin-top:8px">Out of three runs. llama.cpp publishes a pre-release build (bNNNNN) every day beside its versioned releases; most wrong answers name one. The search engines behind SearXNG were rate-limited during these runs, worst on f6.</p></section>
+  <section><h2>Long sessions in full Claude Code</h2>
+    <div class="scroll"><table><thead><tr><th>Session</th><th>Turns before compaction</th><th>Compacted at</th><th>Median turn</th><th>Compaction took</th><th>OpenCode (turns, context, median turn)</th></tr></thead><tbody><tr><td><span class="num">f4 (auto)</span></td><td><span class="num">14</span></td><td><span class="num">171K</span></td><td><span class="num">19.2 s</span></td><td><span class="num">66 s</span></td><td>–</td></tr><tr><td><span class="num">f4</span></td><td><span class="num">19</span></td><td><span class="num">231K</span></td><td><span class="num">20.7 s</span></td><td><span class="num">63 s</span></td><td><span class="num">24 turns, 243K, 19 s</span></td></tr><tr><td><span class="num">f5</span></td><td><span class="num">19</span></td><td><span class="num">229K</span></td><td><span class="num">15.2 s</span></td><td><span class="num">142 s</span></td><td><span class="num">25 turns, 242K, 16 s</span></td></tr><tr><td><span class="num">f6</span></td><td><span class="num">6</span></td><td><span class="num">101K</span></td><td><span class="num">10.2 s</span></td><td><span class="num">34 s</span></td><td><span class="num">8 turns, 107K, 10 s</span></td></tr><tr><td><span class="num">f7</span></td><td><span class="num">6</span></td><td><span class="num">104K</span></td><td><span class="num">19.4 s</span></td><td><span class="num">138 s</span></td><td><span class="num">8 turns, 110K, 15 s</span></td></tr></tbody></table></div>
+    <p class="sub" style="margin-top:8px">Each turn reads one large markdown file and summarizes it. "f4 (auto)" is the same session with the plain model name: Claude Code then assumes a 200K window.</p></section>
+  <section><h2>Host RAM per profile</h2>
+    <div class="scroll"><table><thead><tr><th>Profile</th><th>Port</th><th>Processes</th><th>RSS, GiB</th><th>anon / file / shared, GiB</th><th>Host RAM free, GiB</th></tr></thead><tbody><tr><td><span class="num">f1</span></td><td>8102</td><td>llama-server</td><td><span class="num">2.6</span></td><td><span class="num">1.9 / 0.5 / 0.3</span></td><td><span class="num">49.8</span></td></tr><tr><td><span class="num">f1</span></td><td>8101</td><td>VLLM::EngineCor+python3+vllm</td><td><span class="num">5.6</span></td><td><span class="num">3.8 / 1.1 / 0.6</span></td><td><span class="num">49.8</span></td></tr><tr><td><span class="num">f2</span></td><td>8102</td><td>llama-server</td><td><span class="num">2.7</span></td><td><span class="num">1.8 / 0.5 / 0.4</span></td><td><span class="num">49.7</span></td></tr><tr><td><span class="num">f2</span></td><td>8101</td><td>VLLM::EngineCor+python3+vllm</td><td><span class="num">5.6</span></td><td><span class="num">3.9 / 1.1 / 0.6</span></td><td><span class="num">49.7</span></td></tr><tr><td><span class="num">f3</span></td><td>8102</td><td>llama-server</td><td><span class="num">4.6</span></td><td><span class="num">1.8 / 0.6 / 2.3</span></td><td><span class="num">54.7</span></td></tr><tr><td><span class="num">f4</span></td><td>8102</td><td>VLLM::EngineCor+VLLM::Worker_TP+python3+vllm</td><td><span class="num">11.5</span></td><td><span class="num">9.0 / 2.4 / 0.1</span></td><td><span class="num">49.6</span></td></tr><tr><td><span class="num">f5</span></td><td>8102</td><td>basalt+python</td><td><span class="num">5.9</span></td><td><span class="num">2.1 / 0.2 / 3.6</span></td><td><span class="num">53.0</span></td></tr><tr><td><span class="num">f6</span></td><td>8102</td><td>basalt+python</td><td><span class="num">45.7</span></td><td><span class="num">44.5 / 0.2 / 1.1</span></td><td><span class="num">6.7</span></td></tr><tr><td><span class="num">f7</span></td><td>8102</td><td>python+strata-host</td><td><span class="num">52.9</span></td><td><span class="num">43.4 / 0.3 / 9.2</span></td><td><span class="num">5.3</span></td></tr><tr><td><span class="num">f8</span></td><td>8102</td><td>llama-server</td><td><span class="num">41.8</span></td><td><span class="num">0.9 / 0.2 / 40.7</span></td><td><span class="num">16.4</span></td></tr></tbody></table></div>
+    <p class="sub" style="margin-top:8px">Backend processes with their children, from /proc, after each profile switch; host has 62.5 GiB.</p></section>
+  <section class="notes">
+    <div>
+      <h3>How the GPUs work</h3>
+      <p><b>Tensor parallel</b> (f4): both GPUs compute every token together, both at 99–100 %. The only profile that gains from several requests at once.</p>
+      <p><b>Layer split</b> (f3, f7, f8): the model&#39;s layers are divided between the GPUs and they take turns, each busy about half the time.</p>
+      <p><b>Basalt split and peer</b> (f5, f6): f5 keeps both GPUs busy almost together; on f6 GPU0 leads and part of the MoE model&#39;s experts live in RAM.</p>
+    </div>
+    <div>
+      <h3>Maximum context</h3>
+      <p>The window is the backend&#39;s limit. An agent session gets a little below it, because the client compacts first: Claude Code about 30K below the window (with the model named <code>auto[1m]</code>; otherwise it assumes 200K and compacts at 172K), OpenCode at the window minus 16K kept for the answer.</p>
+    </div>
+    <div>
+      <h3>Claude Code in full mode</h3>
+      <p>Does not run on the llama.cpp profiles (f1, f2, f3, f8): its system prompt reaches the model as several system messages, and the chat template refuses them. <code>--bare</code> runs everywhere. A launcher for full mode is in <code>recipes/</code>.</p>
+    </div>
+  </section>
+
+  <footer>
+    VRAM: memory in use on each GPU with the profile loaded (<code>nvidia-smi</code>, 1 December). RAM: memory of the backend processes (RSS, with their children; <code>/proc</code>) and the host&#39;s free RAM (MemAvailable), one measurement for every profile after its switch. Data and scripts: the files next to this page (<code>data/</code>, <code>recipes/</code>, <code>tasks/</code>). As of 1 December 2026.
+  </footer>
+</div>
+
+<script>
+const W = 262144;
+const P = [
+  { id: "f1", ram: { gib: 8.2, src: "llama-server + 4B on vLLM · 49.8 GiB free" }, vram: [12634, 14398], full: "routing-bonsai-27b-64k", model: "Bonsai 2.5 27B (Q2)", engine: "llama.cpp + 4B on vLLM, router",
+    how: "Two models, one per GPU; the agent runs on GPU1 only", g: [0, 97], win: 65536, cc: null, oc: 46000,
+    ccNote: "full mode fails", tps: "54 / 102", tpsSession: null, conc: "28 / 33 / 38", concGain: false,
+    ccLong: null, ocLong: "3 turns, 31 s", tasks: { oc: "4/5", bare: "5/6", full: null , note: "1 run, 6 tasks" }, grade: "3.38", images: true },
+  { id: "f2", ram: { gib: 8.3, src: "llama-server + 4B on vLLM · 49.7 GiB free" }, vram: [12634, 15170], full: "routing-bonsai-27b-128k", model: "Bonsai 2.5 27B (Q2)", engine: "llama.cpp + 4B on vLLM, router",
+    how: "As f1, KV q4_0", g: [0, 97], win: 131072, cc: null, oc: 106000,
+    ccNote: "full mode fails", tps: "53 / 102", tpsSession: null, conc: "28 / 33 / 38", concGain: false,
+    ccLong: null, ocLong: "8 turns, 27 s", tasks: { oc: "3/5", bare: "6/6", full: null , note: "1 run, 6 tasks" }, grade: "3.38", images: true },
+  { id: "f3", ram: { gib: 4.6, src: "54.7 GiB free" }, vram: [12690, 14438], full: "single-bonsai-27b-262k", model: "Bonsai 2.5 27B (Q2)", engine: "llama.cpp",
+    how: "Both, layer split: they take turns", g: [46, 51], win: 262144, cc: null, oc: 245000,
+    ccNote: "full mode fails", tps: "54 / 101", tpsSession: null, conc: "29 / 32 / 37", concGain: false,
+    ccLong: null, ocLong: "23 turns, 44 s", tasks: { oc: "5/5", bare: "6/6", full: null , note: "1 run, 6 tasks" }, grade: "3.38", images: true },
+  { id: "f4", ram: { gib: 11.5, src: "49.6 GiB free" }, vram: [15752, 15752], full: "single-qwen38-27b-nvfp4-262k", def: true, model: "Qwen3.8 27B NVFP4 + MTP", engine: "vLLM v0.30",
+    how: "Both, tensor parallel: together on every token", g: [99, 99], win: 262144, cc: 231299, oc: 243000,
+    tps: "61 / 118", tpsSession: "79 → 60 at 4K → 179K", conc: "48 / 72 / 73", concGain: true,
+    ccLong: "19 turns, 20.7 s", ocLong: "24 turns, 19 s", tasks: { oc: "13/14", bare: "15/15", full: "15/15", note: "3 runs, without search-release" }, grade: "3.69", images: true },
+  { id: "f5", ram: { gib: 5.9, src: "53.0 GiB free" }, vram: [14562, 14864], full: "single-qwen38-27b-basalt-262k", model: "Qwen3.8 27B QUASAR + DFlash", engine: "Basalt v0.5.7",
+    how: "Both, Basalt split: almost together", g: [89, 78], win: 262144, cc: 229666, oc: 242000,
+    tps: "47 / 124", tpsSession: "51 below 60K, 34 above 150K", conc: "40 / 39 / 40", concGain: false,
+    ccLong: "19 turns, 15.2 s", ocLong: "25 turns, 16 s", tasks: { oc: "13/14", bare: "15/15", full: "14/15", note: "3 runs, without search-release" }, grade: "3.81", images: true },
+  { id: "f6", ram: { gib: 45.7, src: "6.7 GiB free" }, vram: [15274, 15378], full: "single-flashnext-basalt-peer-128k", model: "Qwen3.8 Flash-Next (MoE)", engine: "Basalt peer",
+    how: "Both + RAM, peer: GPU0 leads", g: [100, 43], win: 131072, cc: 101539, oc: 107000,
+    tps: "116 / 200", tpsSession: "131 (up to 90K)", conc: "52 / 53 / 52", concGain: false,
+    ccLong: "6 turns, 10.3 s", ocLong: "8 turns, 10 s", tasks: { oc: "13/14", bare: "15/15", full: "15/15", note: "3 runs, without search-release" }, grade: "4.00", images: true },
+  { id: "f7", ram: { gib: 52.9, src: "5.3 GiB free" }, vram: [15006, 14914], full: "single-flashnext-strata-128k", model: "Qwen3.8 Flash-Next (MoE)", engine: "Strata v0.2.21",
+    how: "Both + RAM, layer split: they take turns", g: [49, 51], win: 131072, cc: 104763, oc: 110000,
+    tps: "90 / 136", tpsSession: "100", conc: "47 / 56 / 66", concGain: true,
+    ccLong: "6 turns, 19.4 s", ocLong: "8 turns, 15 s", tasks: { oc: "14/14", bare: "15/15", full: "15/15", note: "3 runs, without search-release" }, grade: "3.81", images: false },
+  { id: "f8", ram: { gib: 41.8, src: "16.4 GiB free" }, vram: [15622, 15374], full: "single-flashnext-llamacpp-128k", model: "Qwen3.8 Flash-Next (MoE)", engine: "llama.cpp",
+    how: "Both + RAM, layer split", g: [63, 34], win: 131072, cc: null, oc: 110000,
+    ccNote: "full mode fails", tps: "50 / 50", tpsSession: null, conc: "24 / 25 / 25", concGain: false,
+    ccLong: null, ocLong: "8 turns, 33 s", tasks: { oc: "4/5", bare: "5/6", full: null , note: "1 run, 6 tasks" }, grade: "3.69", images: false },
+];
+const k = n => n == null ? "–" : (n >= 100000 ? Math.round(n / 1000) + "K" : (n / 1000).toFixed(0) + "K");
+const pct = n => (100 * n / W).toFixed(2) + "%";
+function chip(v, max) {
+  if (v == null) return '<span class="chip bad">fails</span>';
+  const [a, b] = v.split("/").map(Number);
+  const cls = a === b ? "ok" : (a >= b - 1 ? "mid" : "bad");
+  return `<span class="chip ${cls}">${v}</span>`;
+}
+const rows = P.map(p => `
+<tr class="${p.def ? "default" : ""}">
+  <td class="sticky"><div class="stack"><span class="pname">${p.id}</span><span class="pfull">${p.full}</span>${p.def ? '<span class="badge">default</span>' : ""}</div></td>
+  <td class="model"><div class="stack"><span>${p.model}</span><span class="sub">${p.engine}${p.images ? "" : " · no images"}</span></div></td>
+  <td class="how">${p.how}</td>
+  <td><div class="gpu">
+    ${p.g.map((v, i) => `<div class="gbar"><span>GPU${i}</span><span class="t"><span class="f" style="display:block;width:${v}%;background:var(--gpu${i})"></span></span><span>${v}%</span></div>`).join("")}
+  </div></td>
+  <td><div class="gpu">
+    ${p.vram.map((v, i) => `<div class="gbar"><span>GPU${i}</span><span class="t"><span class="f" style="display:block;width:${(100 * v / 16311).toFixed(1)}%;background:var(--gpu${i})"></span></span><span>${(v / 1024).toFixed(1)}</span></div>`).join("")}
+    <span class="sub">GiB, of 16,311 MiB</span>
+  </div></td>
+  <td><div class="gpu">
+    ${p.ram ? `<div class="gbar"><span>RAM</span><span class="t"><span class="f" style="display:block;width:${(100 * p.ram.gib / 62.5).toFixed(1)}%;background:var(--muted)"></span></span><span>${p.ram.gib}</span></div><span class="sub">GiB · ${p.ram.src}</span>` : `<span class="sub">not measured</span>`}
+  </div></td>
+  <td><div class="ctx">
+    <div class="cbar" aria-hidden="true">
+      <span class="win" style="width:${pct(p.win)}"></span>
+      ${p.oc ? `<span class="mk oc" style="left:calc(${pct(p.oc)} - 1px)"></span>` : ""}
+      ${p.cc ? `<span class="mk cc" style="left:calc(${pct(p.cc)} - 1px)"></span>` : ""}
+    </div>
+    <div class="vals"><span>window ${k(p.win)}</span><span>Claude ${p.cc ? k(p.cc) : "–"}</span><span>OpenCode ${k(p.oc)}</span></div>
+  </div></td>
+  <td><div class="stack"><span class="num">${p.tps}</span><span class="sub">prose / JSON${p.tpsSession ? " · in a session: " + p.tpsSession : ""}</span></div></td>
+  <td><div class="stack"><span class="num">${p.conc}</span><span class="sub">total t/s at 1 / 2 / 4${p.concGain ? " · scales" : ""}</span></div></td>
+  <td><div class="stack"><span>Claude: ${p.ccLong || "–"}</span><span class="sub">OpenCode: ${p.ocLong}</span></div></td>
+  <td><div class="stack">
+    <span>OpenCode ${chip(p.tasks.oc)}</span>
+    <span>Claude bare ${chip(p.tasks.bare)}</span>
+    <span>Claude full ${chip(p.tasks.full)}</span>
+    <span class="sub">${p.tasks.note}</span>
+  </div></td>
+  <td><div class="stack"><span class="num">${p.grade}</span><span class="sub">of 5, blind grading</span></div></td>
+</tr>`).join("");
+document.getElementById("rows").innerHTML = rows;
+</script>
+
+</body>
+</html>

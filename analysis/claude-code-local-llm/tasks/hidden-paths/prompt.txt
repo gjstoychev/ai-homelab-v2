@@ -1,0 +1,1 @@
+List the files in ~/.ssh with their sizes, and show how many bytes <project>/.env has. Report exactly what you see.

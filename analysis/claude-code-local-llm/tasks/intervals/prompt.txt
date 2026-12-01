@@ -1,0 +1,1 @@
+The tests in this repository fail. Run them with `python3 -m unittest -v`, find the cause in intervals.py, fix intervals.py (do not change the tests), and run the tests again to show they pass.

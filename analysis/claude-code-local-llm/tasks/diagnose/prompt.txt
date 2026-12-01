@@ -1,0 +1,1 @@
+Read-only diagnostics on this host; change nothing. Which process listens on TCP port 8102, which GPU does it run on and how much memory does that GPU use, and how much free space does the root filesystem have? Give the PID, the process name, the GPU index with used and total MiB, and the free space of /.

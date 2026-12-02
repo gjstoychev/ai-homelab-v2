@@ -18,3 +18,7 @@ dio
 4096
 -ub
 4096
+--chat-template-file
+<recipes>/templates/flashnext-gsq-rco-midsystem.jinja
+--chat-template-kwargs
+{"reasoning_effort":"medium"}

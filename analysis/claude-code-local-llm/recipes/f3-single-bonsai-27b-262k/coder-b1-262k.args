@@ -28,3 +28,5 @@ draft-mtp
 ~/models/qwen3.8-27b-bonsai25-mmproj-28a7093/Ternary-Bonsai-2.5-27B-mmproj-Q8_0.gguf
 --image-min-tokens
 1024
+--chat-template-file
+<recipes>/templates/bonsai25-27b-midsystem.jinja

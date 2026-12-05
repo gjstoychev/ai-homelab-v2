@@ -1,0 +1,53 @@
+{
+ "exe": "~/strata/v0.2.28-q4lite/build/strata",
+ "args": [
+  "--pack",
+  "~/models/qwen4-35b-a3b-strata-85a5118/pack",
+  "--native",
+  "~/models/qwen4-35b-a3b-strata-85a5118/trunk40.gguf",
+  "--native-dense-gguf",
+  "~/models/qwen4-35b-a3b-strata-85a5118/trunk40.gguf",
+  "--ple-gguf",
+  "~/models/qwen4-35b-a3b-ud-q4kxl-85a5118/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+  "--expert-profile",
+  "~/models/qwen4-35b-a3b-strata-85a5118/expert-profile.bin",
+  "--expert-cache",
+  "auto",
+  "--prefill",
+  "auto",
+  "--spec",
+  "4",
+  "--mtp",
+  "~/models/qwen4-35b-a3b-strata-85a5118/mtp/rt",
+  "--max-context",
+  "524288",
+  "--kv",
+  "int8",
+  "--vram-reserve-mib",
+  "512"
+ ],
+ "cwd": "~/strata/v0.2.28-q4lite/src/terminal",
+ "tokenizer": "~/models/qwen4-35b-a3b-strata-85a5118/pack/tokenizer",
+ "model_name": "qwen4-strata",
+ "log": "~/strata/v0.2.28-q4lite/logs/strata-f12.log",
+ "host": "172.17.0.1",
+ "port": 8102,
+ "gpu": [
+  0,
+  1
+ ],
+ "env": {
+  "STRATA_MTP_STAGE0": "1"
+ },
+ "mtp": true,
+ "layer_split": "auto",
+ "parallel": 1,
+ "vision": {
+  "exe": "~/strata/v0.2.28-q4lite/build-vision/bin/strata-vision",
+  "mmproj": "~/models/qwen4-35b-a3b-ud-q4kxl-85a5118/mmproj-BF16.gguf",
+  "model": "~/models/qwen4-35b-a3b-strata-85a5118/trunk40.gguf",
+  "gpu": false,
+  "max_tokens": 300,
+  "threads": 14
+ }
+}

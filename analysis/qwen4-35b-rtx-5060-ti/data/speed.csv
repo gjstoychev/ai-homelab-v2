@@ -1,0 +1,13 @@
+profile,one_chat_prose_tps,one_chat_json_tps,ttft_4k_s,ttft_32k_s,longest_prompt_k,longest_prompt_s,decode_in_agent_session_tps,total_tps_1_prose_json,total_tps_2_prose_json,total_tps_4_prose_json,engine_slots,three_agents_together_s,three_agents_in_turn_s,note
+f10,103.47,147.29,0.81,6.6,233.6,49.1-51.3,,79.8/98.7,121.0/135.4,115.7/139.5,vLLM 2,28.1,32.0,one agent on variant g (the same server with one sequence); several at once on f10's setting (h)
+f11,106.68,152.53,1.31,5.7,233.6,37.6-38.2,,67.2/85.5,94.0/93.9,94.5/94.0,Strata 2,51.5,40.1,one agent with one request slot (d2a); several at once on f11
+f12,100.14,142.13,1.34,5.8,421.5,77.8-78.7,,,,,Strata 1,,,4.3K TTFT: the first request; the repeats reused the cached prompt (0.035 s)
+f9,113.59,129.12,1.69,12.8,230.7,106.4-107.6,,61.8/66.6,65.1/69.7,64.7/69.5,llama.cpp 1,68.5,37.4,
+f6,116,200,2.6,10.7,111,32-37,131 up to 90K,52/66,53/66,52/66,Basalt 1,50,45,
+f7,90,136,2.6,11.1,111,32,100,47/58,56/56,66/66,Strata 4,62,55,
+f4,61,118,1.4,13.4,225,228,"79->60 prose, 118->95 JSON (4K->179K)",48/72,72/100,73/100,vLLM 2,33,47,
+f5,47,124,1.0,5.8,225,94,"51 below 60K, 34 above 150K",40/83,39/81,40/86,Basalt 1,59,50,
+f8,50,50,5.2,37.8,111,131,42,24/24,25/24,25/25,llama.cpp 1,157,100,
+f3,54,101,4.1,36,225,511,28,29/38,32/42,37/45,llama.cpp 4,143,150,
+f1,54,102,4.1,36,53,65,62,28/38,33/42,38/45,llama.cpp 4,136,72,
+f2,53,102,4.1,36,110,170,48,28/38,33/42,38/45,llama.cpp 4,106,77,

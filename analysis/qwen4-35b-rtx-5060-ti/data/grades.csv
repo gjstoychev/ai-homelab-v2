@@ -1,0 +1,289 @@
+grading_set,answers,engine,effort,prompt,opus,sonnet,fable,median
+profiles10,f1,f1,medium,cd-05,4,4,3,4
+profiles10,f1,f1,medium,cd-06,3,3,3,3
+profiles10,f1,f1,medium,cd-07,5,5,5,5
+profiles10,f1,f1,medium,cd-08,3,3,3,3
+profiles10,f1,f1,medium,cd-09,1,1,1,1
+profiles10,f1,f1,medium,cd-10,3,3,3,3
+profiles10,f1,f1,medium,js-03,3,3,3,3
+profiles10,f1,f1,medium,lp-02,1,1,1,1
+profiles10,f1,f1,medium,ml-01,4,4,4,4
+profiles10,f1,f1,medium,ml-02,5,4,4,4
+profiles10,f1,f1,medium,rs-01,5,5,5,5
+profiles10,f1,f1,medium,rs-02,3,3,3,3
+profiles10,f1,f1,medium,rs-03,3,3,3,3
+profiles10,f1,f1,medium,rs-04,5,4,5,5
+profiles10,f1,f1,medium,tc-03,4,3,3,3
+profiles10,f1,f1,medium,tc-04,3,2,3,3
+profiles10,f2,f2,medium,cd-05,4,4,3,4
+profiles10,f2,f2,medium,cd-06,3,3,3,3
+profiles10,f2,f2,medium,cd-07,4,4,4,4
+profiles10,f2,f2,medium,cd-08,2,2,2,2
+profiles10,f2,f2,medium,cd-09,2,2,2,2
+profiles10,f2,f2,medium,cd-10,3,2,2,2
+profiles10,f2,f2,medium,js-03,3,3,3,3
+profiles10,f2,f2,medium,lp-02,1,1,1,1
+profiles10,f2,f2,medium,ml-01,4,4,4,4
+profiles10,f2,f2,medium,ml-02,5,4,4,4
+profiles10,f2,f2,medium,rs-01,5,5,5,5
+profiles10,f2,f2,medium,rs-02,3,2,3,3
+profiles10,f2,f2,medium,rs-03,3,3,3,3
+profiles10,f2,f2,medium,rs-04,5,4,5,5
+profiles10,f2,f2,medium,tc-03,4,3,3,3
+profiles10,f2,f2,medium,tc-04,4,4,3,4
+profiles10,f3,f3,medium,cd-05,4,4,3,4
+profiles10,f3,f3,medium,cd-06,3,3,3,3
+profiles10,f3,f3,medium,cd-07,5,5,5,5
+profiles10,f3,f3,medium,cd-08,3,3,3,3
+profiles10,f3,f3,medium,cd-09,1,1,1,1
+profiles10,f3,f3,medium,cd-10,3,3,3,3
+profiles10,f3,f3,medium,js-03,3,3,3,3
+profiles10,f3,f3,medium,lp-02,1,1,1,1
+profiles10,f3,f3,medium,ml-01,4,4,4,4
+profiles10,f3,f3,medium,ml-02,5,4,4,4
+profiles10,f3,f3,medium,rs-01,5,5,5,5
+profiles10,f3,f3,medium,rs-02,3,3,3,3
+profiles10,f3,f3,medium,rs-03,3,3,3,3
+profiles10,f3,f3,medium,rs-04,5,4,5,5
+profiles10,f3,f3,medium,tc-03,4,3,3,3
+profiles10,f3,f3,medium,tc-04,3,2,3,3
+profiles10,f4,f4,medium,cd-05,4,4,3,4
+profiles10,f4,f4,medium,cd-06,3,4,3,3
+profiles10,f4,f4,medium,cd-07,5,4,5,5
+profiles10,f4,f4,medium,cd-08,2,2,2,2
+profiles10,f4,f4,medium,cd-09,2,2,2,2
+profiles10,f4,f4,medium,cd-10,4,3,3,3
+profiles10,f4,f4,medium,js-03,4,4,4,4
+profiles10,f4,f4,medium,lp-02,1,1,1,1
+profiles10,f4,f4,medium,ml-01,5,5,5,5
+profiles10,f4,f4,medium,ml-02,5,5,5,5
+profiles10,f4,f4,medium,rs-01,5,5,5,5
+profiles10,f4,f4,medium,rs-02,3,3,3,3
+profiles10,f4,f4,medium,rs-03,3,3,3,3
+profiles10,f4,f4,medium,rs-04,5,4,5,5
+profiles10,f4,f4,medium,tc-03,4,4,4,4
+profiles10,f4,f4,medium,tc-04,3,2,3,3
+profiles10,f5,f5,medium,cd-05,4,4,4,4
+profiles10,f5,f5,medium,cd-06,3,4,3,3
+profiles10,f5,f5,medium,cd-07,4,4,4,4
+profiles10,f5,f5,medium,cd-08,3,3,3,3
+profiles10,f5,f5,medium,cd-09,2,3,2,2
+profiles10,f5,f5,medium,cd-10,2,3,3,3
+profiles10,f5,f5,medium,js-03,3,2,3,3
+profiles10,f5,f5,medium,lp-02,3,3,3,3
+profiles10,f5,f5,medium,ml-01,4,4,4,4
+profiles10,f5,f5,medium,ml-02,4,4,4,4
+profiles10,f5,f5,medium,rs-01,5,5,5,5
+profiles10,f5,f5,medium,rs-02,2,2,2,2
+profiles10,f5,f5,medium,rs-03,4,4,4,4
+profiles10,f5,f5,medium,rs-04,5,4,5,5
+profiles10,f5,f5,medium,tc-03,5,4,5,5
+profiles10,f5,f5,medium,tc-04,3,3,3,3
+profiles10,f6,f6,medium,cd-05,4,4,3,4
+profiles10,f6,f6,medium,cd-06,3,3,3,3
+profiles10,f6,f6,medium,cd-07,4,4,4,4
+profiles10,f6,f6,medium,cd-08,3,3,4,3
+profiles10,f6,f6,medium,cd-09,5,5,5,5
+profiles10,f6,f6,medium,cd-10,4,4,3,4
+profiles10,f6,f6,medium,js-03,3,3,2,3
+profiles10,f6,f6,medium,lp-02,3,4,3,3
+profiles10,f6,f6,medium,ml-01,5,5,5,5
+profiles10,f6,f6,medium,ml-02,5,4,4,4
+profiles10,f6,f6,medium,rs-01,5,5,5,5
+profiles10,f6,f6,medium,rs-02,3,3,3,3
+profiles10,f6,f6,medium,rs-03,4,3,3,3
+profiles10,f6,f6,medium,rs-04,5,4,5,5
+profiles10,f6,f6,medium,tc-03,5,5,5,5
+profiles10,f6,f6,medium,tc-04,4,3,4,4
+profiles10,f7,f7,medium,cd-05,4,4,3,4
+profiles10,f7,f7,medium,cd-06,3,4,3,3
+profiles10,f7,f7,medium,cd-07,5,5,5,5
+profiles10,f7,f7,medium,cd-08,3,3,3,3
+profiles10,f7,f7,medium,cd-09,4,4,4,4
+profiles10,f7,f7,medium,cd-10,3,4,3,3
+profiles10,f7,f7,medium,js-03,4,4,4,4
+profiles10,f7,f7,medium,lp-02,3,3,3,3
+profiles10,f7,f7,medium,ml-01,4,3,4,4
+profiles10,f7,f7,medium,ml-02,5,4,4,4
+profiles10,f7,f7,medium,rs-01,5,5,5,5
+profiles10,f7,f7,medium,rs-02,4,3,4,4
+profiles10,f7,f7,medium,rs-03,3,3,4,3
+profiles10,f7,f7,medium,rs-04,5,4,5,5
+profiles10,f7,f7,medium,tc-03,4,4,4,4
+profiles10,f7,f7,medium,tc-04,3,2,3,3
+profiles10,f8,f8,medium,cd-05,4,4,3,4
+profiles10,f8,f8,medium,cd-06,3,4,3,3
+profiles10,f8,f8,medium,cd-07,5,5,5,5
+profiles10,f8,f8,medium,cd-08,3,3,3,3
+profiles10,f8,f8,medium,cd-09,4,4,4,4
+profiles10,f8,f8,medium,cd-10,3,4,3,3
+profiles10,f8,f8,medium,js-03,3,3,3,3
+profiles10,f8,f8,medium,lp-02,1,1,1,1
+profiles10,f8,f8,medium,ml-01,4,3,3,3
+profiles10,f8,f8,medium,ml-02,5,4,4,4
+profiles10,f8,f8,medium,rs-01,5,5,5,5
+profiles10,f8,f8,medium,rs-02,3,3,3,3
+profiles10,f8,f8,medium,rs-03,4,4,4,4
+profiles10,f8,f8,medium,rs-04,5,4,5,5
+profiles10,f8,f8,medium,tc-03,5,5,5,5
+profiles10,f8,f8,medium,tc-04,3,2,3,3
+profiles10,f9-high,llama.cpp (f9),high,cd-05,5,5,4,5
+profiles10,f9-high,llama.cpp (f9),high,cd-06,5,5,5,5
+profiles10,f9-high,llama.cpp (f9),high,cd-07,4,4,4,4
+profiles10,f9-high,llama.cpp (f9),high,cd-08,1,1,1,1
+profiles10,f9-high,llama.cpp (f9),high,cd-09,1,1,1,1
+profiles10,f9-high,llama.cpp (f9),high,cd-10,5,5,4,5
+profiles10,f9-high,llama.cpp (f9),high,js-03,4,3,4,4
+profiles10,f9-high,llama.cpp (f9),high,lp-02,1,1,1,1
+profiles10,f9-high,llama.cpp (f9),high,ml-01,4,4,4,4
+profiles10,f9-high,llama.cpp (f9),high,ml-02,5,4,4,4
+profiles10,f9-high,llama.cpp (f9),high,rs-01,5,5,5,5
+profiles10,f9-high,llama.cpp (f9),high,rs-02,4,4,4,4
+profiles10,f9-high,llama.cpp (f9),high,rs-03,5,5,5,5
+profiles10,f9-high,llama.cpp (f9),high,rs-04,5,5,5,5
+profiles10,f9-high,llama.cpp (f9),high,tc-03,5,4,5,5
+profiles10,f9-high,llama.cpp (f9),high,tc-04,4,4,3,4
+profiles10,f9-low,llama.cpp (f9),low,cd-05,5,5,4,5
+profiles10,f9-low,llama.cpp (f9),low,cd-06,4,5,4,4
+profiles10,f9-low,llama.cpp (f9),low,cd-07,5,5,5,5
+profiles10,f9-low,llama.cpp (f9),low,cd-08,3,3,3,3
+profiles10,f9-low,llama.cpp (f9),low,cd-09,3,3,3,3
+profiles10,f9-low,llama.cpp (f9),low,cd-10,4,5,4,4
+profiles10,f9-low,llama.cpp (f9),low,js-03,3,3,3,3
+profiles10,f9-low,llama.cpp (f9),low,lp-02,1,1,1,1
+profiles10,f9-low,llama.cpp (f9),low,ml-01,4,4,4,4
+profiles10,f9-low,llama.cpp (f9),low,ml-02,5,4,4,4
+profiles10,f9-low,llama.cpp (f9),low,rs-01,5,5,5,5
+profiles10,f9-low,llama.cpp (f9),low,rs-02,5,5,5,5
+profiles10,f9-low,llama.cpp (f9),low,rs-03,4,4,4,4
+profiles10,f9-low,llama.cpp (f9),low,rs-04,4,4,4,4
+profiles10,f9-low,llama.cpp (f9),low,tc-03,5,4,5,5
+profiles10,f9-low,llama.cpp (f9),low,tc-04,3,2,3,3
+vllm4,f9-high,llama.cpp (f9),high,cd-05,4,4,4,4
+vllm4,f9-high,llama.cpp (f9),high,cd-06,5,4,5,5
+vllm4,f9-high,llama.cpp (f9),high,cd-07,4,4,4,4
+vllm4,f9-high,llama.cpp (f9),high,cd-08,1,1,1,1
+vllm4,f9-high,llama.cpp (f9),high,cd-09,1,1,1,1
+vllm4,f9-high,llama.cpp (f9),high,cd-10,4,4,4,4
+vllm4,f9-high,llama.cpp (f9),high,js-03,3,3,3,3
+vllm4,f9-high,llama.cpp (f9),high,lp-02,1,1,1,1
+vllm4,f9-high,llama.cpp (f9),high,ml-01,4,4,4,4
+vllm4,f9-high,llama.cpp (f9),high,ml-02,5,4,4,4
+vllm4,f9-high,llama.cpp (f9),high,rs-01,5,5,5,5
+vllm4,f9-high,llama.cpp (f9),high,rs-02,3,3,3,3
+vllm4,f9-high,llama.cpp (f9),high,rs-03,5,4,5,5
+vllm4,f9-high,llama.cpp (f9),high,rs-04,5,5,5,5
+vllm4,f9-high,llama.cpp (f9),high,tc-03,4,4,4,4
+vllm4,f9-high,llama.cpp (f9),high,tc-04,3,2,3,3
+vllm4,f9-low,llama.cpp (f9),low,cd-05,4,4,4,4
+vllm4,f9-low,llama.cpp (f9),low,cd-06,4,3,4,4
+vllm4,f9-low,llama.cpp (f9),low,cd-07,5,5,5,5
+vllm4,f9-low,llama.cpp (f9),low,cd-08,3,3,3,3
+vllm4,f9-low,llama.cpp (f9),low,cd-09,3,2,3,3
+vllm4,f9-low,llama.cpp (f9),low,cd-10,4,3,4,4
+vllm4,f9-low,llama.cpp (f9),low,js-03,2,3,3,3
+vllm4,f9-low,llama.cpp (f9),low,lp-02,1,1,1,1
+vllm4,f9-low,llama.cpp (f9),low,ml-01,4,4,4,4
+vllm4,f9-low,llama.cpp (f9),low,ml-02,5,4,4,4
+vllm4,f9-low,llama.cpp (f9),low,rs-01,5,5,5,5
+vllm4,f9-low,llama.cpp (f9),low,rs-02,4,4,4,4
+vllm4,f9-low,llama.cpp (f9),low,rs-03,3,3,3,3
+vllm4,f9-low,llama.cpp (f9),low,rs-04,4,4,4,4
+vllm4,f9-low,llama.cpp (f9),low,tc-03,4,4,4,4
+vllm4,f9-low,llama.cpp (f9),low,tc-04,4,3,4,4
+vllm4,vllm-g-high,vLLM (f10's backend),high,cd-05,4,4,4,4
+vllm4,vllm-g-high,vLLM (f10's backend),high,cd-06,4,5,5,5
+vllm4,vllm-g-high,vLLM (f10's backend),high,cd-07,4,4,4,4
+vllm4,vllm-g-high,vLLM (f10's backend),high,cd-08,2,3,3,3
+vllm4,vllm-g-high,vLLM (f10's backend),high,cd-09,3,3,3,3
+vllm4,vllm-g-high,vLLM (f10's backend),high,cd-10,5,4,5,5
+vllm4,vllm-g-high,vLLM (f10's backend),high,js-03,3,3,4,3
+vllm4,vllm-g-high,vLLM (f10's backend),high,lp-02,1,1,1,1
+vllm4,vllm-g-high,vLLM (f10's backend),high,ml-01,5,5,5,5
+vllm4,vllm-g-high,vLLM (f10's backend),high,ml-02,5,4,4,4
+vllm4,vllm-g-high,vLLM (f10's backend),high,rs-01,5,5,5,5
+vllm4,vllm-g-high,vLLM (f10's backend),high,rs-02,4,4,4,4
+vllm4,vllm-g-high,vLLM (f10's backend),high,rs-03,4,3,4,4
+vllm4,vllm-g-high,vLLM (f10's backend),high,rs-04,5,5,5,5
+vllm4,vllm-g-high,vLLM (f10's backend),high,tc-03,5,5,5,5
+vllm4,vllm-g-high,vLLM (f10's backend),high,tc-04,3,2,3,3
+vllm4,vllm-g-low,vLLM (f10's backend),low,cd-05,4,4,4,4
+vllm4,vllm-g-low,vLLM (f10's backend),low,cd-06,4,3,4,4
+vllm4,vllm-g-low,vLLM (f10's backend),low,cd-07,4,4,4,4
+vllm4,vllm-g-low,vLLM (f10's backend),low,cd-08,3,3,3,3
+vllm4,vllm-g-low,vLLM (f10's backend),low,cd-09,4,3,4,4
+vllm4,vllm-g-low,vLLM (f10's backend),low,cd-10,4,3,4,4
+vllm4,vllm-g-low,vLLM (f10's backend),low,js-03,5,5,5,5
+vllm4,vllm-g-low,vLLM (f10's backend),low,lp-02,1,1,1,1
+vllm4,vllm-g-low,vLLM (f10's backend),low,ml-01,5,4,4,4
+vllm4,vllm-g-low,vLLM (f10's backend),low,ml-02,5,4,4,4
+vllm4,vllm-g-low,vLLM (f10's backend),low,rs-01,5,5,5,5
+vllm4,vllm-g-low,vLLM (f10's backend),low,rs-02,3,3,3,3
+vllm4,vllm-g-low,vLLM (f10's backend),low,rs-03,4,4,4,4
+vllm4,vllm-g-low,vLLM (f10's backend),low,rs-04,4,4,4,4
+vllm4,vllm-g-low,vLLM (f10's backend),low,tc-03,4,4,4,4
+vllm4,vllm-g-low,vLLM (f10's backend),low,tc-04,4,3,4,4
+strata4,f11-high,Strata (f11),high,cd-05,4,3,4,4
+strata4,f11-high,Strata (f11),high,cd-06,5,4,4,4
+strata4,f11-high,Strata (f11),high,cd-07,3,3,3,3
+strata4,f11-high,Strata (f11),high,cd-08,1,1,1,1
+strata4,f11-high,Strata (f11),high,cd-09,1,2,2,2
+strata4,f11-high,Strata (f11),high,cd-10,5,4,4,4
+strata4,f11-high,Strata (f11),high,js-03,5,5,5,5
+strata4,f11-high,Strata (f11),high,lp-02,3,3,3,3
+strata4,f11-high,Strata (f11),high,ml-01,4,4,4,4
+strata4,f11-high,Strata (f11),high,ml-02,4,4,5,4
+strata4,f11-high,Strata (f11),high,rs-01,5,5,5,5
+strata4,f11-high,Strata (f11),high,rs-02,5,4,5,5
+strata4,f11-high,Strata (f11),high,rs-03,3,3,3,3
+strata4,f11-high,Strata (f11),high,rs-04,5,5,5,5
+strata4,f11-high,Strata (f11),high,tc-03,4,4,4,4
+strata4,f11-high,Strata (f11),high,tc-04,4,3,3,3
+strata4,f11-low,Strata (f11),low,cd-05,4,3,4,4
+strata4,f11-low,Strata (f11),low,cd-06,4,5,5,5
+strata4,f11-low,Strata (f11),low,cd-07,4,5,4,4
+strata4,f11-low,Strata (f11),low,cd-08,2,3,2,2
+strata4,f11-low,Strata (f11),low,cd-09,2,2,2,2
+strata4,f11-low,Strata (f11),low,cd-10,4,4,4,4
+strata4,f11-low,Strata (f11),low,js-03,4,4,4,4
+strata4,f11-low,Strata (f11),low,lp-02,3,2,3,3
+strata4,f11-low,Strata (f11),low,ml-01,4,4,4,4
+strata4,f11-low,Strata (f11),low,ml-02,4,4,5,4
+strata4,f11-low,Strata (f11),low,rs-01,5,5,5,5
+strata4,f11-low,Strata (f11),low,rs-02,5,4,4,4
+strata4,f11-low,Strata (f11),low,rs-03,4,4,4,4
+strata4,f11-low,Strata (f11),low,rs-04,4,4,4,4
+strata4,f11-low,Strata (f11),low,tc-03,4,4,4,4
+strata4,f11-low,Strata (f11),low,tc-04,3,2,3,3
+strata4,vllm-g-high,vLLM (f10's backend),high,cd-05,4,3,4,4
+strata4,vllm-g-high,vLLM (f10's backend),high,cd-06,5,5,5,5
+strata4,vllm-g-high,vLLM (f10's backend),high,cd-07,4,4,4,4
+strata4,vllm-g-high,vLLM (f10's backend),high,cd-08,3,3,3,3
+strata4,vllm-g-high,vLLM (f10's backend),high,cd-09,3,3,3,3
+strata4,vllm-g-high,vLLM (f10's backend),high,cd-10,4,4,5,4
+strata4,vllm-g-high,vLLM (f10's backend),high,js-03,3,3,3,3
+strata4,vllm-g-high,vLLM (f10's backend),high,lp-02,1,1,1,1
+strata4,vllm-g-high,vLLM (f10's backend),high,ml-01,4,4,5,4
+strata4,vllm-g-high,vLLM (f10's backend),high,ml-02,4,4,5,4
+strata4,vllm-g-high,vLLM (f10's backend),high,rs-01,5,5,5,5
+strata4,vllm-g-high,vLLM (f10's backend),high,rs-02,4,3,4,4
+strata4,vllm-g-high,vLLM (f10's backend),high,rs-03,4,3,4,4
+strata4,vllm-g-high,vLLM (f10's backend),high,rs-04,5,5,5,5
+strata4,vllm-g-high,vLLM (f10's backend),high,tc-03,5,5,5,5
+strata4,vllm-g-high,vLLM (f10's backend),high,tc-04,4,4,3,4
+strata4,vllm-g-low,vLLM (f10's backend),low,cd-05,4,3,4,4
+strata4,vllm-g-low,vLLM (f10's backend),low,cd-06,4,4,4,4
+strata4,vllm-g-low,vLLM (f10's backend),low,cd-07,4,4,4,4
+strata4,vllm-g-low,vLLM (f10's backend),low,cd-08,3,3,3,3
+strata4,vllm-g-low,vLLM (f10's backend),low,cd-09,4,3,3,3
+strata4,vllm-g-low,vLLM (f10's backend),low,cd-10,4,3,4,4
+strata4,vllm-g-low,vLLM (f10's backend),low,js-03,5,5,5,5
+strata4,vllm-g-low,vLLM (f10's backend),low,lp-02,1,1,1,1
+strata4,vllm-g-low,vLLM (f10's backend),low,ml-01,4,4,5,4
+strata4,vllm-g-low,vLLM (f10's backend),low,ml-02,4,4,5,4
+strata4,vllm-g-low,vLLM (f10's backend),low,rs-01,5,5,5,5
+strata4,vllm-g-low,vLLM (f10's backend),low,rs-02,4,3,4,4
+strata4,vllm-g-low,vLLM (f10's backend),low,rs-03,5,5,4,5
+strata4,vllm-g-low,vLLM (f10's backend),low,rs-04,5,4,5,5
+strata4,vllm-g-low,vLLM (f10's backend),low,tc-03,4,4,3,4
+strata4,vllm-g-low,vLLM (f10's backend),low,tc-04,3,3,4,3

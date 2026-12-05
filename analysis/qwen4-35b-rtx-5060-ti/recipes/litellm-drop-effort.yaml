@@ -1,0 +1,22 @@
+# LiteLLM v1.111.0 in front of vLLM serving Qwen4-35B-A3B (profile f10). The model takes only xhigh / high / low / off,
+# and vLLM answers the clients' default "medium" with HTTP 400 (its Rust frontend also rejects "off"). Dropping the
+# parameter on every alias lets the backend's default effort apply (high, from --default-chat-template-kwargs).
+# It also removes the effort that Qwen Code sends inside extra_body. Hosts and keys come from the environment.
+model_list:
+  - model_name: coder
+    litellm_params:
+      model: openai/qwen4-vllm
+      api_base: os.environ/CODER_API_BASE
+      api_key: "none"
+      additional_drop_params: ["reasoning_effort"]
+  # An alias with thinking off: enable_thinking false alone (with an effort beside it vLLM reports a conflict).
+  - model_name: fast
+    litellm_params:
+      model: openai/qwen4-vllm
+      api_base: os.environ/CODER_API_BASE
+      api_key: "none"
+      additional_drop_params: ["reasoning_effort"]
+      extra_body: {chat_template_kwargs: {enable_thinking: false}}
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY

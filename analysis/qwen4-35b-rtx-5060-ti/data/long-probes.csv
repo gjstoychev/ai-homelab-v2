@@ -1,0 +1,59 @@
+setup,run,rep,target,prompt_tokens,ttft_s,prompt_tps,decode_after_tps,completion_tokens,needle_found
+"llama.cpp layer split, MTP 1, q8_0 KV, 262K (b6)",long,1,32768,32981,18.98,1737,68.02,8,True
+"llama.cpp layer split, MTP 1, q8_0 KV, 262K (b6)",long,2,32768,32981,18.98,1738,94.87,8,True
+"llama.cpp layer split, MTP 1, q8_0 KV, 262K (b6)",long,1,131072,126663,77.55,1633,64.19,8,True
+"llama.cpp layer split, MTP 1, q8_0 KV, 262K (b6)",long,2,131072,126663,77.35,1638,67.35,8,True
+"llama.cpp layer split, MTP 1, q8_0 KV, 262K (b6)",long,1,253952,233618,156.41,1494,48.82,8,True
+"llama.cpp layer split, MTP 1, q8_0 KV, 262K (b6)",long,2,253952,233618,160.37,1457,31.3,8,True
+"llama.cpp tensor split, MTP 1, q8_0 KV, 192K (b6)",long,1,32768,32981,12.48,2642,68.21,8,True
+"llama.cpp tensor split, MTP 1, q8_0 KV, 192K (b6)",long,2,32768,32981,12.29,2683,90.2,8,True
+"llama.cpp tensor split, MTP 1, q8_0 KV, 192K (b6)",long,1,131072,126663,52.09,2432,74.24,8,True
+"llama.cpp tensor split, MTP 1, q8_0 KV, 192K (b6)",long,2,131072,126663,51.72,2449,75.76,8,True
+"llama.cpp tensor split, 4 layers' experts on the CPU, 262K (b6)",probe,1,253952,233618,190.98,1223,40.87,8,True
+"llama.cpp tensor split, 4 layers' experts on the CPU, 262K (b6)",long,1,32768,32981,23.91,1379,55.66,8,True
+"llama.cpp tensor split, 4 layers' experts on the CPU, 262K (b6)",long,2,32768,32981,23.9,1380,72.96,8,True
+"llama.cpp tensor split, 4 layers' experts on the CPU, 262K (b6)",long,1,131072,126663,96.12,1318,63.06,8,True
+"llama.cpp tensor split, 4 layers' experts on the CPU, 262K (b6)",long,2,131072,126663,96.08,1318,62.36,8,True
+"llama.cpp tensor split, 4 layers' experts on the CPU, 262K (b6)",long,1,253952,233618,188.64,1238,51.77,8,True
+"llama.cpp tensor split, 4 layers' experts on the CPU, 262K (b6)",long,2,253952,233618,188.66,1238,51.21,8,True
+"llama.cpp tensor split, MTP 1, q4_0 KV, 262K (b11)",probe,1,253952,233618,107.0,2183,47.75,8,True
+"llama.cpp tensor split, MTP 1, q4_0 KV, 262K (b11)",long,1,32768,32981,12.32,2677,65.65,8,True
+"llama.cpp tensor split, MTP 1, q4_0 KV, 262K (b11)",long,2,32768,32981,12.33,2675,91.55,8,True
+"llama.cpp tensor split, MTP 1, q4_0 KV, 262K (b11)",long,1,131072,126663,51.7,2450,74.93,8,True
+"llama.cpp tensor split, MTP 1, q4_0 KV, 262K (b11)",long,2,131072,126663,51.81,2445,72.07,8,True
+"llama.cpp tensor split, MTP 1, q4_0 KV, 262K (b11)",long,1,253952,233618,107.15,2180,58.32,8,True
+"llama.cpp tensor split, MTP 1, q4_0 KV, 262K (b11)",long,2,253952,233618,107.76,2168,58.53,8,True
+b11 + vision projector on the CPU (b12),probe,1,253952,233618,106.79,2188,48.04,8,True
+"f9, before the switch",probe,1,253952,233618,107.16,2180,47.48,8,True
+f9,long,1,32768,32993,12.78,2581,82.53,8,True
+f9,long,2,32768,32993,12.82,2573,85.76,8,True
+f9,long,1,250000,230676,106.38,2169,55.62,8,True
+f9,long,2,250000,230675,107.64,2143,59.6,8,True
+"vLLM, no MTP, 131K (d1e)",probe,1,126976,119866,19.67,6095,128.39,8,True
+"vLLM, no MTP, 131K (d1e)",long,1,32768,32996,5.36,6162,130.71,8,True
+"vLLM, no MTP, 131K (d1e)",long,2,32768,32995,5.27,6266,113.25,8,True
+"vLLM, no MTP, 131K (d1e)",long,1,126976,119866,19.59,6117,112.67,8,True
+"vLLM, no MTP, 131K (d1e)",long,2,126976,119868,19.58,6122,112.29,8,True
+"vLLM, MTP 3, 262K, prefill 512 (d1g, f10's backend)",probe,1,253952,233642,49.07,4761,138.39,8,True
+"vLLM, MTP 3, 262K, prefill 512 (d1g, f10's backend)",long,1,32768,32995,6.64,4966,122.42,8,True
+"vLLM, MTP 3, 262K, prefill 512 (d1g, f10's backend)",long,2,32768,32996,6.57,5019,122.19,8,True
+"vLLM, MTP 3, 262K, prefill 512 (d1g, f10's backend)",long,1,131072,126687,25.77,4917,119.12,8,True
+"vLLM, MTP 3, 262K, prefill 512 (d1g, f10's backend)",long,2,131072,126690,25.74,4923,171.66,8,True
+"vLLM, MTP 3, 262K, prefill 512 (d1g, f10's backend)",long,1,253952,233642,51.27,4557,120.82,8,True
+"vLLM, MTP 3, 262K, prefill 512 (d1g, f10's backend)",long,2,253952,233645,49.1,4759,120.69,8,True
+"Strata, 262K, one request (d2a)",probe,1,253952,233644,37.71,6195,99.38,8,True
+"Strata, 262K, one request (d2a)",long,1,32768,32993,5.67,5824,103.55,8,True
+"Strata, 262K, one request (d2a)",long,2,32768,32995,5.73,5761,114.61,8,True
+"Strata, 262K, one request (d2a)",long,1,131072,126691,19.3,6566,111.04,8,True
+"Strata, 262K, one request (d2a)",long,2,131072,126690,19.57,6475,113.17,8,True
+"Strata, 262K, one request (d2a)",long,1,253952,233646,37.6,6213,109.36,8,True
+"Strata, 262K, one request (d2a)",long,2,253952,233645,38.19,6118,164.74,8,True
+"Strata, 524K, one request (d2b)",probe,1,450000,421496,77.42,5444,79.39,8,True
+"Strata, 524K, one request (d2b)",long,1,450000,421497,77.36,5448,77.4,8,True
+"Strata, 524K, one request (d2b)",long,2,450000,421495,78.76,5352,83.55,8,True
+"Strata, 262K, two requests (f11's settings)",long,1,253952,233645,38.49,6070,74.32,8,True
+"Strata, 524K, two requests (KV in RAM)",long,1,450000,421497,902.55,467,50.22,8,True
+f12,long,1,32768,32993,5.88,5611,166.56,8,True
+f12,long,2,32768,32997,5.76,5728,116.69,8,True
+f12,long,1,450000,421493,77.85,5414,103.92,8,True
+f12,long,2,450000,421493,78.65,5359,150.75,8,True

@@ -9,6 +9,18 @@ The question: which engine and two-GPU mode give Qwen4-35B-A3B the best speed on
 long prompts and for several requests; and is it a better agent than the eight earlier profiles of
 [Claude Code on local models](https://gshell.dev/blog/claude-code-local-llm/)?
 
+## Update (2026-12-05, evening): f13, n-gram drafting
+
+f13 is f9 with one flag changed: `--spec-type draft-mtp,ngram-mod` instead of `draft-mtp` (llama.cpp v1.1.1; n-gram
+drafts from the context where the answer repeats it, MTP 1 elsewhere; no extra VRAM). Measured as f9: 4.3K prose /
+JSON 120 / 150 tokens per second served (f9 114 / 129); returning a 4,284-token file with one rename 653 against 143
+(MTP alone) and 106 (no draft), correct in every run; the six agent tasks with Claude Code and OpenCode 29 of 30 core
+runs (f9 26) in 8 % less time; a 231K prompt in 108 s (f9 106-108 s). Greedy answers then differ between repeats. The
+recipe is f9's args file with that line; f13's runs are not in `data/` (the CSVs cover f9-f12; f13 is a row in
+`profiles.csv` and in `profiles.html`). The DFlash2 drafter (`RadixArk/Qwen4-35B-A3B-Dflash2`) does not run on these
+engines yet: llama.cpp needs PR #33695, the vLLM qwen4 build accepts only MTP and n-gram for Qwen4, Strata's drafter
+kernel is Flash-Next's.
+
 ## Setup
 
 - Host: 2× RTX 5060 Ti 16 GB (PCIe 5.0 x8 each, no P2P), i7-14700, 64 GB RAM (62.5 GiB usable), Ubuntu 24.04, kernel
@@ -80,7 +92,7 @@ both low and high, and **the hard-prompt grades of f9-f11 are the mean of low an
 | Path | What |
 |---|---|
 | `profiles.html` | all comparisons on one page (open it in a browser; it needs Google Fonts, falls back without) |
-| `data/profiles.csv` | the twelve profiles, ranked: model, engine, GPUs, VRAM after the switch, window, speed, concurrency, long session, agent tasks, grade (as shown and raw) |
+| `data/profiles.csv` | the thirteen profiles, ranked: model, engine, GPUs, VRAM after the switch, window, speed, concurrency, long session, agent tasks, grade (as shown and raw) |
 | `data/speed.csv` | per profile: one chat, prompt reading, longest prompt, requests at once, three agents at once |
 | `data/engine-configs.csv` | phases B and D: one row per configuration, with its result, speed, MTP acceptance, long prompts, peak VRAM and full arguments |
 | `data/hard-set.csv` | every hard-prompt answer of f9, vLLM and f11 at low and high: finished, reasoning tokens, seconds |

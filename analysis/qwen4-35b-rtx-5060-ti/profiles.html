@@ -111,9 +111,8 @@ tr.qwen4 .pname { color: var(--accent); }
   <header>
     <div class="eyebrow">formula · 2× RTX 5060 Ti 16 GB · i7-14700 · 64 GB RAM</div>
     <h1>Formula stack profiles, with Qwen4</h1>
-    <p class="lede">All twelve profiles, ranked for everyday agent work, best first: the eight from the blog post and the four
-      Qwen4-35B-A3B profiles (f9-f12) measured on 4-5 December. f10 is the recommended default (green); f4 is still the
-      default (blue).</p>
+    <p class="lede">All thirteen profiles, ranked for everyday agent work, best first: the eight from the blog post and the five
+      Qwen4-35B-A3B profiles (f9-f13) measured on 4-5 December (f13, f9 with n-gram drafting, added on the 5th in the evening). f10 is the recommended default (green).</p>
   </header>
 
   <section>
@@ -198,7 +197,8 @@ tr.qwen4 .pname { color: var(--accent); }
     VRAM: memory in use on each GPU with the profile loaded (<code>nvidia-smi</code> after the switch). Agent tasks: Claude
     Code (full mode) and OpenCode, three runs of the five core tasks, without search-release (it depends on the search
     engines, blocked during f11's runs); Codex and Qwen Code on f10 and f11 on the same five. Not run: Claude Code's long
-    sessions on f9-f12, agents on f12 (f11 has the same model and engine), RAM per backend for f9-f12. Data and recipes: the files next to this page (<code>data/</code>, <code>recipes/</code>); the tasks are those of the <a href="https://github.com/gjstoychev/ai-homelab-v2/tree/main/analysis/claude-code-local-llm/tasks">claude-code-local-llm package</a>. As of 5 December 2026.
+    sessions on f9-f13, agents on f12 (f11 has the same model and engine), RAM per backend for f9-f13; for f13 also
+    OpenCode's long session, concurrency, images and grading (it is f9 with one flag). Data and recipes: the files next to this page (<code>data/</code>, <code>recipes/</code>); the tasks are those of the <a href="https://github.com/gjstoychev/ai-homelab-v2/tree/main/analysis/claude-code-local-llm/tasks">claude-code-local-llm package</a>. As of 5 December 2026.
   </footer>
 </div>
 
@@ -218,7 +218,11 @@ const P = [
     how: "As f11, one request at a time", win: 524288, cc: null, oc: 507904,
     tps: "100 / 142", longp: "421K in 78 s", conc: "one slot", concGain: false,
     ccLong: null, ocLong: "not run", tasks: { oc: null, cc: null, note: "not run (as f11)" }, grade: "≈ f11", gnote: "same model and engine" },
-  { id: "f9", q4: true, vram: [15382, 15382], full: "single-qwen4-35b-llamacpp-262k", model: "Qwen4-35B-A3B UD-Q4_K_XL + MTP 1", engine: "llama.cpp v1.1.1 · medium → high · images 11/11",
+  { id: "f13", q4: true, vram: [15382, 15382], full: "single-qwen4-35b-llamacpp-ngram-262k", model: "Qwen4-35B-A3B UD-Q4_K_XL + MTP 1 + n-gram", engine: "llama.cpp v1.1.1 · f9 + --spec-type draft-mtp,ngram-mod",
+    how: "As f9; n-gram drafts where the context repeats (a file rewrite: 4.3× faster)", win: 262144, cc: null, oc: 245760,
+    tps: "120 / 150", longp: "231K in 108 s", conc: "one slot", concGain: false,
+    ccLong: null, ocLong: "not run", tasks: { oc: "14/15", cc: "15/15", note: "3 runs, without search-release; 8 % less time than f9" }, grade: "≈ f9", gnote: "same model and engine, not graded" },
+  { id: "f9", q4: true, vram: [15382, 15382], full: "single-qwen4-35b-llamacpp-262k", model: "Qwen4-35B-A3B UD-Q4_K_XL + MTP 1", engine: "llama.cpp v1.1.1 · medium → high · images 11/11 · superseded by f13",
     how: "Both, tensor split; n-gram table on the CPU; q4_0 KV", win: 262144, cc: null, oc: 245760,
     tps: "114 / 129", longp: "230K in 106 s", conc: "62 / 65 / 65", concGain: false,
     ccLong: null, ocLong: "25 turns, 9-19 s", tasks: { oc: "12/15", cc: "14/15", note: "3 runs, without search-release" }, grade: "3.88", gnote: "of 5, blind grading" },
@@ -230,7 +234,7 @@ const P = [
     how: "Both + RAM, layer split: they take turns", win: 131072, cc: 103351, oc: 110000,
     tps: "90 / 136", longp: "111K in 32 s", conc: "47 / 56 / 66", concGain: true,
     ccLong: "6 turns, 15.0 s", ocLong: "8 turns, 15 s", tasks: { oc: "15/15", cc: "15/15", note: "3 runs, without search-release" }, grade: "3.81", gnote: "of 5, blind grading" },
-  { id: "f4", def: true, vram: [15752, 15752], full: "single-qwen38-27b-nvfp4-262k", model: "Qwen3.8 27B NVFP4 + MTP", engine: "vLLM v0.30",
+  { id: "f4", vram: [15752, 15752], full: "single-qwen38-27b-nvfp4-262k", model: "Qwen3.8 27B NVFP4 + MTP", engine: "vLLM v0.30",
     how: "Both, tensor parallel: together on every token", win: 262144, cc: 230876, oc: 243000,
     tps: "61 / 118", longp: "225K in 228 s", conc: "48 / 72 / 73", concGain: true,
     ccLong: "21 turns, 25.5 s", ocLong: "24 turns, 19 s", tasks: { oc: "13/14", cc: "15/15", note: "3 runs, without search-release" }, grade: "3.56", gnote: "of 5, blind grading" },

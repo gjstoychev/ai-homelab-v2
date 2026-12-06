@@ -129,6 +129,7 @@ Cleanup outcomes:
 - `clients/todays-rules/`, `clients/equal-rules/`: the three clients' configurations as generated for the runs.
 - `tasks/refactor`, `tasks/refactor-hard` (with `hidden/`, the tests the agent never sees), `tasks/perm-probe`.
 - `tools/request-log.py`: the logging proxy in front of LiteLLM.
+- `clients.html`: every table on one page (the post's companion page).
 
 ## Limits
 

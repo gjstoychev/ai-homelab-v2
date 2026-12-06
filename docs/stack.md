@@ -4,7 +4,7 @@ What is installed on each node right now, and every change to it. Experiments re
 
 ## formula — current state
 
-Recorded 2026-11-26, updated 2026-12-05.
+Recorded 2026-11-26, updated 2026-12-06.
 
 | Layer | Version | Source |
 |---|---|---|
@@ -70,6 +70,7 @@ Not built yet.
 
 | Date | Node | Change |
 |---|---|---|
+| 2026-12-05 | formula | Model download: `RadixArk/Qwen4-35B-A3B-Dflash2` revision `cb9d9b21` (DFlash2 drafter for Qwen4-35B-A3B, 790 MB, BF16 safetensors) with `scripts/hf-fetch.sh` into `~/models/qwen4-35b-a3b-dflash2-cb9d9b2`. Not usable yet by llama.cpp v1.1.1, the vLLM qwen4 image or Strata v0.2.28. |
 | 2026-12-05 | formula | For a private project's Qwen4-35B-A3B lab, recorded here afterwards. Strata v0.2.28 built from source for the q4_lite geometry into `~/strata/v0.2.28-q4lite` (commit `e654c315`, engine 0.1.75.0, CUDA 13.0, `sm_120`/`sm_120a`; `~/strata/current` stays v0.2.21), then its CPU image reader `strata-vision` into `build-vision/`. Strata's files made from the GGUF with the tag's own tools (trunk view, pack, MTP runtime, expert profile) in `~/models/qwen4-35b-a3b-strata-85a5118` (26 GB). |
 | 2026-12-05 | formula | Qwen4's MTP sidecar (`unsloth/Qwen4-35B-A3B-GGUF` `MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf`, revision `85a51187`, 2,006,805,984 bytes, SHA-256 OK) downloaded to `~/models/qwen4-35b-a3b-mtp-q8_0-85a5118`: Strata's drafter. |
 | 2026-12-05 | formula | `~/models/qwen4-35b-a3b-engram-q8_0-85a5118` (21.8 GB, the Q8_0 n-gram table; no measurable change against the GGUF's own) moved to `/mnt/models` with `scripts/move-model.sh` by the user (checksums OK; room for Strata's files). |

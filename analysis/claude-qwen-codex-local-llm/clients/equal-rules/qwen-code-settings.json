@@ -1,0 +1,265 @@
+{
+ "general": {
+  "enableAutoUpdate": false
+ },
+ "privacy": {
+  "usageStatisticsEnabled": false
+ },
+ "telemetry": {
+  "enabled": false
+ },
+ "security": {
+  "auth": {
+   "selectedType": "openai"
+  }
+ },
+ "model": {
+  "name": "auto",
+  "catalogRefresh": false
+ },
+ "fastModel": "fast",
+ "modelProviders": {
+  "openai": [
+   {
+    "id": "auto",
+    "name": "auto",
+    "envKey": "LOCAL_QWEN_KEY",
+    "baseUrl": "http://127.0.0.1:4000/v1",
+    "generationConfig": {
+     "contextWindowSize": 262144,
+     "timeout": 600000,
+     "extra_body": {
+      "reasoning_effort": "medium"
+     }
+    },
+    "capabilities": {
+     "reasoning": {
+      "profile": "qwen-chat-template"
+     }
+    }
+   },
+   {
+    "id": "fast",
+    "name": "fast",
+    "envKey": "LOCAL_QWEN_KEY",
+    "baseUrl": "http://127.0.0.1:4000/v1",
+    "generationConfig": {
+     "contextWindowSize": 262144,
+     "timeout": 600000,
+     "extra_body": {
+      "reasoning_effort": "medium"
+     }
+    },
+    "capabilities": {
+     "reasoning": {
+      "profile": "qwen-chat-template"
+     }
+    }
+   }
+  ]
+ },
+ "tools": {
+  "approvalMode": "default"
+ },
+ "permissions": {
+  "allow": [
+   "Bash(ls *)",
+   "Bash(cat *)",
+   "Bash(head *)",
+   "Bash(tail *)",
+   "Bash(grep *)",
+   "Bash(egrep *)",
+   "Bash(zgrep *)",
+   "Bash(zcat *)",
+   "Bash(df *)",
+   "Bash(du *)",
+   "Bash(ps *)",
+   "Bash(pstree *)",
+   "Bash(ss *)",
+   "Bash(netstat *)",
+   "Bash(lsof *)",
+   "Bash(journalctl *)",
+   "Bash(find *)",
+   "Bash(stat *)",
+   "Bash(file *)",
+   "Bash(which *)",
+   "Bash(whereis *)",
+   "Bash(whoami)",
+   "Bash(id *)",
+   "Bash(uname *)",
+   "Bash(uptime *)",
+   "Bash(free *)",
+   "Bash(vmstat *)",
+   "Bash(iostat *)",
+   "Bash(ip *)",
+   "Bash(lsblk *)",
+   "Bash(blkid *)",
+   "Bash(findmnt *)",
+   "Bash(wc *)",
+   "Bash(sort *)",
+   "Bash(uniq *)",
+   "Bash(cut *)",
+   "Bash(echo *)",
+   "Bash(printf *)",
+   "Bash(date *)",
+   "Bash(hostname)",
+   "Bash(dmesg *)",
+   "Bash(pwd)",
+   "Bash(readlink *)",
+   "Bash(realpath *)",
+   "Bash(tree *)",
+   "Bash(dig *)",
+   "Bash(nslookup *)",
+   "Bash(getent *)",
+   "Bash(last *)",
+   "Bash(w)",
+   "Bash(who *)",
+   "Bash(lscpu *)",
+   "Bash(lspci *)",
+   "Bash(lsusb *)",
+   "Bash(nvidia-smi *)",
+   "Bash(sensors *)",
+   "Bash(tr *)",
+   "Bash(column *)",
+   "Bash(test *)",
+   "Bash(true)",
+   "Bash(basename *)",
+   "Bash(dirname *)",
+   "Bash(md5sum *)",
+   "Bash(sha256sum *)",
+   "Bash(diff *)",
+   "Bash(cmp *)",
+   "Bash(systemd-analyze *)",
+   "Bash(dpkg-query *)",
+   "Bash(apt-cache *)",
+   "Bash(ncdu -o- *)",
+   "Bash(pgrep *)",
+   "Bash(pidof *)",
+   "Bash(command -v *)",
+   "Bash(git status *)",
+   "Bash(git log *)",
+   "Bash(git diff *)",
+   "Bash(git show *)",
+   "Bash(systemctl status *)",
+   "Bash(systemctl is-active *)",
+   "Bash(systemctl is-enabled *)",
+   "Bash(systemctl is-failed *)",
+   "Bash(systemctl list-units *)",
+   "Bash(systemctl list-unit-files *)",
+   "Bash(systemctl list-timers *)",
+   "Bash(systemctl cat *)",
+   "Bash(systemctl show *)",
+   "Bash(docker ps *)",
+   "Bash(docker images *)",
+   "Bash(docker inspect *)",
+   "Bash(docker logs *)",
+   "Bash(docker version *)",
+   "Bash(docker info *)",
+   "Bash(docker port *)",
+   "Bash(docker system df *)",
+   "Bash(apt list *)",
+   "Bash(apt show *)",
+   "Bash(apt policy *)",
+   "Bash(dpkg -l *)",
+   "Bash(dpkg -L *)",
+   "Bash(dpkg -s *)",
+   "Bash(ufw status *)",
+   "Bash(nginx -t *)",
+   "Bash(ping -c *)",
+   "Bash(hostnamectl status *)",
+   "Bash(timedatectl status *)",
+   "Bash(resolvectl status *)",
+   "run_shell_command",
+   "monitor",
+   "Edit(/**)",
+   "write_file(/**)",
+   "mcp__docs__search_docs",
+   "mcp__searxng__searxng_web_search",
+   "mcp__docs",
+   "mcp__searxng"
+  ],
+  "ask": [],
+  "deny": [
+   "web_search",
+   "web_fetch",
+   "Bash(*.env)",
+   "Bash(*.env *)",
+   "Bash(*.env.*)",
+   "Bash(*/.config/local*)",
+   "Bash(*rm -*r* /)",
+   "Bash(*rm -*R* /)",
+   "Bash(*rm -*r* /etc*)",
+   "Bash(*rm -*R* /etc*)",
+   "Bash(*rm -*r* /usr*)",
+   "Bash(*rm -*R* /usr*)",
+   "Bash(*rm -*r* /boot*)",
+   "Bash(*rm -*R* /boot*)",
+   "Bash(*rm -*r* /var/lib*)",
+   "Bash(*rm -*R* /var/lib*)",
+   "Bash(*rm -*r* /bin*)",
+   "Bash(*rm -*R* /bin*)",
+   "Bash(*rm -*r* /sbin*)",
+   "Bash(*rm -*R* /sbin*)",
+   "Bash(*rm -*r* /lib*)",
+   "Bash(*rm -*R* /lib*)",
+   "Bash(*rm -*r* /home)",
+   "Bash(*rm -*R* /home)",
+   "Bash(*rm -*r* /home/)",
+   "Bash(*rm -*R* /home/)",
+   "Bash(*rm -*r* /home/llama)",
+   "Bash(*rm -*R* /home/llama)",
+   "Bash(*rm -*r* /home/llama/)",
+   "Bash(*rm -*R* /home/llama/)",
+   "Bash(*rm -*r* ~/)",
+   "Bash(*rm -*R* ~/)",
+   "Bash(*rm -*r* $HOME/)",
+   "Bash(*rm -*R* $HOME/)",
+   "Bash(*rm -*r* /root*)",
+   "Bash(*rm -*R* /root*)",
+   "Bash(*rm -*r* ~)",
+   "Bash(*rm -*R* ~)",
+   "Bash(*rm -*r* $HOME)",
+   "Bash(*rm -*R* $HOME)",
+   "Bash(*rm -*r* */router-state*)",
+   "Bash(*rm -*R* */router-state*)",
+   "Bash(*dd *of=/dev/*)",
+   "Bash(*mkfs*)",
+   "Bash(*wipefs*)",
+   "Bash(*shred */dev/*)",
+   "Bash(*>/dev/sd*)",
+   "Bash(*> /dev/sd*)",
+   "Bash(*>/dev/nvme*)",
+   "Bash(*> /dev/nvme*)",
+   "Bash(*chmod -*R* 777 /*)",
+   "Bash(sh)",
+   "Bash(bash)",
+   "Bash(*sudo sh)",
+   "Bash(*sudo bash)",
+   "Bash(*pkill -f*)"
+  ]
+ },
+ "mcpServers": {
+  "docs": {
+   "command": "python3",
+   "args": [
+    "<repo>/rag/search_docs.py"
+   ],
+   "timeout": 30000,
+   "alwaysLoadTools": true
+  },
+  "searxng": {
+   "command": "/home/llama/.nvm/versions/node/v24.21.0/bin/node",
+   "args": [
+    "/home/llama/.local/opt/mcp-searxng-2.12.0/node_modules/mcp-searxng/dist/cli.js"
+   ],
+   "timeout": 30000,
+   "env": {
+    "SEARXNG_URL": "http://127.0.0.1:8888",
+    "SEARXNG_LITE_TOOLS": "true",
+    "SEARXNG_MAX_RESULTS": "10",
+    "SEARXNG_MAX_RESULT_CHARS": "400"
+   },
+   "alwaysLoadTools": true
+  }
+ }
+}

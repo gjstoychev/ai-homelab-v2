@@ -21,7 +21,7 @@ set -euo pipefail
 tag=${1:-v1.0.0}
 root=${LLAMA_CPP_ROOT:-$HOME/llama.cpp}
 dir=$root/$tag
-cuda=/usr/local/cuda-13.0
+cuda=/usr/local/cuda-13.5
 url=${LLAMA_CPP_URL:-https://github.com/ggml-org/llama.cpp.git}
 set_current=${LLAMA_CPP_SET_CURRENT:-1}
 read -r -a extra_cmake <<< "${LLAMA_CPP_CMAKE_ARGS:-}"
@@ -61,7 +61,7 @@ set +e
                        echo "build number (commit count): $(git -C "$dir/src" rev-list --count HEAD)"
   echo "== toolchain"; "$cuda/bin/nvcc" --version | tail -n2; cmake --version | head -n1; gcc --version | head -n1
   echo "== packages";  dpkg-query -W -f '${Package} ${Version}\n' \
-                         cuda-nvcc-13-0 libcublas-dev-13-0 libnccl2 'nvidia-driver-*-open'
+                         cuda-nvcc-13-5 libcublas-dev-13-5 libnccl2 'nvidia-driver-*-open'
   echo "== cmake";     grep -E '^(CMAKE_BUILD_TYPE|CMAKE_CUDA_ARCHITECTURES|GGML_CUDA[A-Z_]*|GGML_NATIVE|LLAMA_BUILD_IS_DEV|LLAMA_[A-Z_]*UI[A-Z_]*|[A-Z_]*NCCL[A-Z_]*):' \
                          "$dir/build/CMakeCache.txt"
   echo "== gpu code in $(basename "$cudalib")"

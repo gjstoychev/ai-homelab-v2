@@ -2,65 +2,67 @@
 
 What is installed on each node right now, and every change to it. Experiments record the exact stack of each run themselves; this file is the current state and its history. Update both the table and the changelog on every change.
 
-## formula — current state
+## alpha (formerly formula) — current state
 
-Recorded 2026-11-26, updated 2026-12-06.
+Recorded 2026-11-26, updated 2026-12-07. On 2026-12-07 the node moved to a new root disk (1 TB Micron 3400 NVMe) with a fresh Ubuntu 26.04 install and was renamed `formula` → `alpha`; same board, CPU and GPUs. The old root disk (512 GB PM9A1, the Ubuntu 24.04 install) stays in the board, mounted read-only at `/mnt/old`. Changelog lines before that date say `formula`.
 
 | Layer | Version | Source |
 |---|---|---|
-| OS | Ubuntu 24.04.5 LTS | |
-| Kernel | 7.0.0-44-generic (`linux-image-7.0.0-44-generic` 7.0.0-44.44~24.04.1, HWE) | Ubuntu, installed by unattended-upgrades |
-| NVIDIA driver | 595.91.07, open kernel module (`nvidia-driver-595-server-open`, on apt hold); `nvidia-smi` reports CUDA 13.2; `nvidia-persistenced` active | Ubuntu; DKMS built for 7.0.0-44 only |
+| OS | Ubuntu 26.04.1 LTS | |
+| Kernel | 7.0.0-44-generic (`linux-image-7.0.0-44-generic` 7.0.0-44.44) | Ubuntu |
+| NVIDIA driver | 620.73.04, open kernel module (`nvidia-driver-620-open`, on apt hold; R620 is the branch CUDA 13.5 is released with); `nvidia-smi` reports CUDA 13.5; `nvidia-persistenced` active with persistence mode on (drop-in `/etc/systemd/system/nvidia-persistenced.service.d/override.conf` removes `--no-persistence-mode`) | Ubuntu; DKMS built for 7.0.0-44 only |
 | GPU VBIOS | 98.06.4E.00.8B (both cards) | |
-| CUDA toolkit | 13.0 (`cuda-nvcc-13-0` 13.0.88-1, `libcublas-dev-13-0` 13.1.1.3-1, `cuda-nvml-dev-13-0` 13.0.87-1), in `/usr/local/cuda-13.0` | NVIDIA apt repository |
-| NCCL | 2.28.9-1+cuda13.0 (`libnccl2`, `libnccl-dev`) | NVIDIA apt repository |
-| Docker | 29.10.1 (`docker-ce`, `docker-ce-cli`, `docker-ce-rootless-extras` 5:29.10.1-1~ubuntu.24.04~noble); containerd 2.3.5, runc 1.5.1 | Docker apt repository |
-| NVIDIA Container Toolkit | 1.20.2-1 | NVIDIA apt repository |
+| CUDA toolkit | 13.5 (`cuda-nvcc-13-5` 13.5.79-1, `cuda-cudart-dev-13-5` 13.5.76-1, `libcublas-dev-13-5` 13.11.0.59-1, `cuda-nvml-dev-13-5` 13.5.79-1), in `/usr/local/cuda-13.5`; 13.0 is not published for Ubuntu 26.04 (the `ubuntu2604` repository starts at 13.3) | NVIDIA apt repository |
+| NCCL | 2.32.7-1+cuda13.5 (`libnccl2`, `libnccl-dev`) | NVIDIA apt repository |
+| Docker | 29.10.1 (`docker-ce`, `docker-ce-cli`, `docker-ce-rootless-extras` 5:29.10.1-1~ubuntu.26.04~resolute); containerd 2.4.2, runc 1.5.3. No images from formula yet: they are on the old disk (`/mnt/old/var/lib/docker`) | Docker apt repository |
+| NVIDIA Container Toolkit | 1.20.2-1; both cards visible with `docker run --gpus all` | NVIDIA apt repository |
 | llama.cpp | v1.0.0 (build 12359, commit `b1b770d9`), CUDA, `sm_120`, in `~/llama.cpp/v1.0.0`; `~/llama.cpp/current` points to it. Also v1.1.1 (build 12977, commit `1579b025`, CUDA 13.0.88), the first release with Qwen4's tokenizer and template, in `~/llama.cpp/v1.1.1`, called by path (`current` stays v1.0.0) | built from source with `scripts/build-llamacpp.sh` (v1.1.1 with `LLAMA_CPP_SET_CURRENT=0`) |
 | llama.cpp, PrismML fork (test build) | `prism-b12232-f702476` (build 12232, commit `f7024761`, version 0.7.0-dev) from `PrismML-Eng/llama.cpp`, CUDA 13.0, `sm_120a`, **no embedded web UI** (`-DLLAMA_USE_PREBUILT_UI=OFF`: no prebuilt UI exists for its build number), in `~/llama.cpp/prism-b12232-f702476`; `~/llama.cpp/current` not changed (stays v1.0.0). For Bonsai `PTQ1_0` (semantic router lab, B2) | built from source with `LLAMA_CPP_URL=https://github.com/PrismML-Eng/llama.cpp.git LLAMA_CPP_SET_CURRENT=0 LLAMA_CPP_CMAKE_ARGS='-DLLAMA_USE_PREBUILT_UI=OFF' scripts/build-llamacpp.sh prism-b12232-f702476` (by the user) |
 | Basalt (27B build) | v0.5.7 (same commit as above), built with `BASALT_MODELS='qwen4exp;qwen35'` (Flash-Next and the 27B), in `~/basalt-qwen35/v0.5.7`; `~/basalt-qwen35/current` points to it. The Flash-Next-only build in `~/basalt/v0.5.7` stays the pinned one | built from source with `BASALT_ROOT=~/basalt-qwen35 BASALT_MODELS='qwen4exp;qwen35' scripts/build-basalt.sh` |
 | nccl-tests | v2.22.0 (commit `826b3e6`), CUDA 13.0, `sm_120`, no MPI, in `~/nccl-tests/v2.22.0`; `~/nccl-tests/current` points to it | built from source with `scripts/build-nccl-tests.sh` |
-| Strata | v0.2.21 (commit `d46f5f2`, engine 0.1.67), CUDA, `sm_120`/`sm_120a`, in `~/strata/v0.2.21`; `~/strata/current` points to it; server venv `src/terminal/.venv` (pinned `requirements.txt`); MTP draft layer in `data/mtp/rt`. Also v0.2.28 (commit `e654c315`, engine 0.1.75.0) compiled for Qwen4's q4_lite geometry (`-DSTRATA_GEOMETRY=q4_lite`) in `~/strata/v0.2.28-q4lite`, with its CPU image reader `strata-vision` in `build-vision/`; `current` stays v0.2.21 | built from source with `scripts/build-strata.sh` (setup.py's CUDA flags; `setup.sh` not run); v0.2.28-q4lite with a copy of it that adds the geometry flag and its own directory (the build script of the [Qwen4 package](../analysis/qwen4-35b-rtx-5060-ti/recipes/strata/)) |
-| Basalt | v0.5.7 (commit `400b411`, engine 0.5.7), CUDA, `sm_120`/`sm_120a`, Qwen3.8-Flash-Next only (`BASALT_MODELS=qwen4exp`), in `~/basalt/v0.5.7/src/bin`; `~/basalt/current` points to it; server venv `src/.venv` (pinned `requirements.txt`) | built from source with `scripts/build-basalt.sh` |
-| vllm-sr (semantic router CLI) | 0.5.0.dev20261128073119 (dev build of upstream `a548c218`), in `~/venvs/vllm-sr`; pulls `ghcr.io/vllm-project/semantic-router/vllm-sr` and `dashboard` tagged `a548c218…` | pip in a venv, installed by the user (semantic router lab) |
-| Semantic router images | `ghcr.io/vllm-project/semantic-router/vllm-sr:a548c218…` (`sha256:25d9dee1…42e4cca7`, 2.24 GB) and `…/dashboard:a548c218…` (`sha256:bdcbd21b…0dd9d5c`, 0.72 GB) | pulled for the semantic router lab |
-| Semantic router Redis | `redis:7-alpine` = 7.4.12 (`sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe`), container `vllm-sr-redis`; the image name is hard-coded in the CLI (`cli/container_services.py`, `REDIS_IMAGE`), no override | pulled by `vllm-sr serve` (semantic router lab) |
-| LiteLLM image | `ghcr.io/berriai/litellm:v1.111.0` (`sha256:ce00096d…628f1f46`, 3.17 GB) | pulled for the semantic router lab |
-| Postgres image | `postgres:17-alpine`, 17.12 (`sha256:f9cf3e1f…78d07d73`, 0.42 GB) | pulled for the semantic router lab (LiteLLM virtual keys) |
-| Hugging Face CLI | `huggingface_hub` 2.4.0, `hf-xet` 1.8.0, in `~/venvs/hf` | pip in a venv |
-| Ollama | 0.32.14, installed, disabled at boot, no models; started by hand when needed | v1 (Lab 0b; disabled by its role `ollama` on 2026-11-24) |
-| vLLM | Docker images `local/vllm-openai:v0.30.0` (`vllm/vllm-openai@sha256:8a69ffad…200a4b90`) and `local/vllm-openai:v0.32.0` (`@sha256:befccf0e…7957c5b34`), both CUDA 13.0.2; `local/vllm-openai:qwen4-63a160d` (`vllm/vllm-openai:qwen4@sha256:63a160da…d39d286`, vLLM commit `f247de72`, CUDA 13.2.1, 35.0 GB), the day-0 image for Qwen4-35B-A3B | pulled by digest (experiment `2026-11-vllm-27b-tp2`; the qwen4 image for a private project) |
-| SearXNG | Docker image `searxng/searxng:latest`, version 2026.10.4-d48c4b555 (`sha256:76b0bf28…059ec072`), container `searxng` from the compose project in `~/searxng`, restart `unless-stopped`, published on loopback port 8888 only; no GPU | the user's own, created 2026-10-04 (outside this repo) |
-| Firewall | UFW active, default deny incoming, deny routed. Lab rule: TCP 8101, 8102 from `172.16.0.0/12` (Docker's pools) to `172.17.0.1` (docker0) | the user, by hand (semantic router lab, 2026-11-28) |
-| Python | 3.12.3 | Ubuntu |
+| Strata | v0.2.21 (commit `d46f5f2`, engine 0.1.67), CUDA, `sm_120`/`sm_120a`, in `~/strata/v0.2.21`; `~/strata/current` points to it; server venv `src/terminal/.venv` (pinned `requirements.txt`; **broken on alpha**: Python 3.12, to be recreated); MTP draft layer in `data/mtp/rt`. Also v0.2.28 (commit `e654c315`, engine 0.1.75.0) compiled for Qwen4's q4_lite geometry (`-DSTRATA_GEOMETRY=q4_lite`) in `~/strata/v0.2.28-q4lite`, with its CPU image reader `strata-vision` in `build-vision/`; `current` stays v0.2.21 | built from source with `scripts/build-strata.sh` (setup.py's CUDA flags; `setup.sh` not run); v0.2.28-q4lite with a copy of it that adds the geometry flag and its own directory (the build script of the [Qwen4 package](../analysis/qwen4-35b-rtx-5060-ti/recipes/strata/)) |
+| Basalt | v0.5.7 (commit `400b411`, engine 0.5.7), CUDA, `sm_120`/`sm_120a`, Qwen3.8-Flash-Next only (`BASALT_MODELS=qwen4exp`), in `~/basalt/v0.5.7/src/bin`; `~/basalt/current` points to it; server venv `src/.venv` (pinned `requirements.txt`; **broken on alpha**: Python 3.12, to be recreated) | built from source with `scripts/build-basalt.sh` |
+| vllm-sr (semantic router CLI) | 0.5.0.dev20261128073119 (dev build of upstream `a548c218`), in `~/venvs/vllm-sr` (**broken on alpha**: a Python 3.12 venv, to be recreated); pulls `ghcr.io/vllm-project/semantic-router/vllm-sr` and `dashboard` tagged `a548c218…` | pip in a venv, installed by the user (semantic router lab) |
+| Semantic router images | `ghcr.io/vllm-project/semantic-router/vllm-sr:a548c218…` (`sha256:25d9dee1…42e4cca7`, 2.24 GB) and `…/dashboard:a548c218…` (`sha256:bdcbd21b…0dd9d5c`, 0.72 GB) (formula only so far; not pulled on alpha yet) | pulled for the semantic router lab |
+| Semantic router Redis | `redis:7-alpine` = 7.4.12 (`sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe`), container `vllm-sr-redis`; the image name is hard-coded in the CLI (`cli/container_services.py`, `REDIS_IMAGE`), no override (formula only so far; not pulled on alpha yet) | pulled by `vllm-sr serve` (semantic router lab) |
+| LiteLLM image | `ghcr.io/berriai/litellm:v1.111.0` (`sha256:ce00096d…628f1f46`, 3.17 GB) (formula only so far; not pulled on alpha yet) | pulled for the semantic router lab |
+| Postgres image | `postgres:17-alpine`, 17.12 (`sha256:f9cf3e1f…78d07d73`, 0.42 GB) (formula only so far; not pulled on alpha yet) | pulled for the semantic router lab (LiteLLM virtual keys) |
+| Hugging Face CLI | `huggingface_hub` 2.4.0, `hf-xet` 1.8.0, in `~/venvs/hf` (**broken on alpha**: a Python 3.12 venv, to be recreated) | pip in a venv |
+| Ollama | not installed on alpha (on formula: 0.32.14, disabled at boot, no models) | v1 (Lab 0b; disabled by its role `ollama` on 2026-11-24) |
+| vLLM | Docker images `local/vllm-openai:v0.30.0` (`vllm/vllm-openai@sha256:8a69ffad…200a4b90`) and `local/vllm-openai:v0.32.0` (`@sha256:befccf0e…7957c5b34`), both CUDA 13.0.2; `local/vllm-openai:qwen4-63a160d` (`vllm/vllm-openai:qwen4@sha256:63a160da…d39d286`, vLLM commit `f247de72`, CUDA 13.2.1, 35.0 GB), the day-0 image for Qwen4-35B-A3B (formula only so far; not pulled on alpha yet) | pulled by digest (experiment `2026-11-vllm-27b-tp2`; the qwen4 image for a private project) |
+| SearXNG | Docker image `searxng/searxng:latest`, version 2026.10.4-d48c4b555 (`sha256:76b0bf28…059ec072`), container `searxng` from the compose project in `~/searxng`, restart `unless-stopped`, published on loopback port 8888 only; no GPU (formula only so far; not pulled on alpha yet) | the user's own, created 2026-10-04 (outside this repo) |
+| Firewall | UFW active, default deny incoming, deny routed. Lab rule: TCP 8101, 8102 from `172.16.0.0/12` (Docker's pools) to `172.17.0.1` (docker0) | the user, by hand (semantic router lab, 2026-11-28); rule files copied from formula on 2026-12-07 |
+| Python | 3.14.4 | Ubuntu |
+
+The engine builds above (llama.cpp ×3, Basalt ×2, Strata ×2, nccl-tests) were compiled on formula with CUDA 13.0 and GCC 13.3 and copied over with the home directory. They run unchanged on alpha against CUDA 13.5's runtime libraries (same sonames, `libcudart.so.13`, `libcublas.so.13`) and NCCL 2.32.7, checked on 2026-12-07: no missing libraries in `ldd`, llama.cpp v1.1.1 `--list-devices` shows both cards, nccl-tests `all_reduce_perf -g 2 -b 8M -e 64M` passes (bus bandwidth 7.40 GB/s). So their compiled code is unchanged but their runtime stack is not: results measured on alpha are not comparable one to one with formula's. The build scripts now point at `/usr/local/cuda-13.5`; new builds use it.
 
 ## Model storage
 
 | Path | Disk | Use |
 |---|---|---|
-| `~/models/<name>/` | NVMe (PM9A1) | Models in use. Engines read from here while they run (mmap, expert tiers on SSD), so active models never run from SATA. |
+| `~/models/<name>/` | NVMe (PM9A1). On alpha `~/models` is a symlink to `/mnt/old/home/llama/models`, the old root disk, mounted **read-only**: models there can be run but not added or removed until the disk is remounted read-write or the models move to the new root disk | Models in use. Engines read from here while they run (mmap, expert tiers on SSD), so active models never run from SATA. |
 | `/mnt/models/<name>/` | SATA (Kingston A400 240 GB), ext4, label `models` | Archive: models not in use but kept for later, the large ones first. Moved back to `~/models` before a run. |
 
 `/mnt/models` is mounted by UUID with `defaults,noatime,nofail` (`/etc/fstab`), so the host still boots without the disk. Models are moved with `scripts/move-model.sh <model-dir> <target-parent>`: it copies the directory with its `REVISION` and `SHA256SUMS`, verifies the checksums on the target with O_DIRECT reads (so it reads the disk, not the page cache the copy just filled) and deletes the source only if every file passes.
 
 ## CUDA toolkit on the host
 
-The toolkit, not the driver, comes from NVIDIA's apt repository. The repository, its key and the apt pins were put in place by v1's Ansible role `llama_cpp` on 2026-11-24 and are left as they are:
+The toolkit, not the driver, comes from NVIDIA's apt repository. On alpha it was set up by hand on 2026-12-07 with the same layout v1's Ansible role `llama_cpp` had used on formula:
 
-- `/etc/apt/sources.list.d/nvidia-cuda.sources`, key `/etc/apt/keyrings/nvidia-cuda.asc` (fingerprint `EB693B3035CD5710E231E123A4B469963BF863CC`).
+- `/etc/apt/sources.list.d/nvidia-cuda.sources` (`https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2604/x86_64/`), key `/etc/apt/keyrings/nvidia-cuda.asc` (fingerprint `14BAFBC7562AD710CA04E69905FBB6DA60DF8A40`, "Kitmaker (Ubuntu 26.04)"; the 24.04 repository's key `EB693B30…3BF863CC` does not sign it). Not NVIDIA's `cuda-keyring` package: it also installs a pin that ranks the repository above Ubuntu.
 - `/etc/apt/preferences.d/nvidia-cuda`:
   - everything from `developer.download.nvidia.com` at priority 100 (Ubuntu: 500), so a package in both repositories, such as the driver's `libnvidia-*` libraries, keeps coming from Ubuntu and `apt upgrade` cannot swap them under the running kernel module;
-  - `libnccl2 libnccl-dev` pinned to `*+cuda13.0` at 600, because the repository also carries NCCL builds for newer CUDA versions under the same package names.
+  - `libnccl2 libnccl-dev` pinned to `*+cuda13.5` at 600, because the repository also carries NCCL builds for other CUDA versions under the same package names.
 
-Installed by hand with (dry run first; no line may start with `Inst nvidia-` or `Inst libnvidia-`):
+Installed with (dry run first; no line may start with `Inst nvidia-` or `Inst libnvidia-`):
 
 ```bash
-sudo apt-get -s --no-install-recommends install build-essential cmake ninja-build git libssl-dev cuda-nvcc-13-0 cuda-cudart-dev-13-0 cuda-driver-dev-13-0 cuda-cccl-13-0 libcublas-dev-13-0 cuda-cuobjdump-13-0 libnccl2 libnccl-dev | grep -E '^Inst'
+sudo apt-get -s --no-install-recommends install build-essential cmake ninja-build git libssl-dev cuda-nvcc-13-5 cuda-cudart-dev-13-5 cuda-driver-dev-13-5 cccl-13-5 libcublas-dev-13-5 cuda-cuobjdump-13-5 cuda-nvml-dev-13-5 libnccl2 libnccl-dev | grep -E '^Inst'
 ```
 
-Side effects of the install: `/usr/local/cuda` and `/usr/local/cuda-13` point at `cuda-13.0` (update-alternatives), and `/etc/ld.so.conf.d/000_cuda.conf` and `987_cuda-13.conf` put CUDA 13.0's `libcudart` and `libcublas` on every program's library path.
+CCCL is `cccl-13-5` in this repository, not `cuda-cccl-13-5`. Side effects of the install: `/usr/local/cuda` and `/usr/local/cuda-13` point at `cuda-13.5` (update-alternatives), and `/etc/ld.so.conf.d/000_cuda.conf` and `987_cuda-13.conf` put CUDA 13.5's `libcudart` and `libcublas` on every program's library path.
 
-A newer CUDA (13.1+) starts with a driver upgrade; until then binaries built with it would run only through NVIDIA's minor version compatibility.
+The driver (R620) is the branch CUDA 13.5 is released with, so binaries built with 13.5 need no minor version compatibility.
 
 ## hero
 
@@ -70,6 +72,9 @@ Not built yet.
 
 | Date | Node | Change |
 |---|---|---|
+| 2026-12-07 | alpha | `scripts/build-{llamacpp,basalt,strata,nccl-tests}.sh` point at `/usr/local/cuda-13.5`; their build record queries `cuda-nvcc-13-5`, `libcublas-dev-13-5` and `nvidia-driver-*-open` (the strata script still named `nvidia-driver-580-server-open`). Existing builds not rebuilt: they run unchanged on CUDA 13.5's runtime libraries (checked: `ldd`, llama.cpp `--list-devices`, nccl-tests `all_reduce_perf -g 2`, 7.40 GB/s bus bandwidth). |
+| 2026-12-07 | alpha | NVIDIA driver 620.73.04 (`nvidia-driver-620-open`, Ubuntu, on apt hold), persistence mode on as on formula; CUDA 13.5 toolkit and NCCL 2.32.7+cuda13.5 from NVIDIA's `ubuntu2604` repository (new key, same pins, NCCL pin now `*+cuda13.5`); NVIDIA Container Toolkit 1.20.2 and Docker 29.10.1 (resolute packages). The user chose to move forward instead of keeping CUDA 13.0, which has no Ubuntu 26.04 packages; earlier results stay on formula's stack. |
+| 2026-12-07 | alpha | Node moved to a new root disk (1 TB Micron 3400 NVMe) with a fresh Ubuntu 26.04.1 install and renamed `formula` → `alpha`. Home directory copied from the old disk (512 GB PM9A1, kept in the board, mounted read-only at `/mnt/old`), except `~/models`, which stays there (symlink). Host configuration restored from the old disk: SSH, UFW rules, netplan, fan and Kraken services, `/mnt/models`, locale. Python 3.12 → 3.14: the venvs from formula do not run and are to be recreated. Not carried over: Ollama, v1's Ansible, the Claude Code managed settings. |
 | 2026-12-05 | formula | Model download: `RadixArk/Qwen4-35B-A3B-Dflash2` revision `cb9d9b21` (DFlash2 drafter for Qwen4-35B-A3B, 790 MB, BF16 safetensors) with `scripts/hf-fetch.sh` into `~/models/qwen4-35b-a3b-dflash2-cb9d9b2`. Not usable yet by llama.cpp v1.1.1, the vLLM qwen4 image or Strata v0.2.28. |
 | 2026-12-05 | formula | For a private project's Qwen4-35B-A3B lab, recorded here afterwards. Strata v0.2.28 built from source for the q4_lite geometry into `~/strata/v0.2.28-q4lite` (commit `e654c315`, engine 0.1.75.0, CUDA 13.0, `sm_120`/`sm_120a`; `~/strata/current` stays v0.2.21), then its CPU image reader `strata-vision` into `build-vision/`. Strata's files made from the GGUF with the tag's own tools (trunk view, pack, MTP runtime, expert profile) in `~/models/qwen4-35b-a3b-strata-85a5118` (26 GB). |
 | 2026-12-05 | formula | Qwen4's MTP sidecar (`unsloth/Qwen4-35B-A3B-GGUF` `MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf`, revision `85a51187`, 2,006,805,984 bytes, SHA-256 OK) downloaded to `~/models/qwen4-35b-a3b-mtp-q8_0-85a5118`: Strata's drafter. |

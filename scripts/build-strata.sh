@@ -13,7 +13,7 @@ set -euo pipefail
 tag=${1:-v0.2.21}
 root=${STRATA_ROOT:-$HOME/strata}
 dir=$root/$tag
-cuda=/usr/local/cuda-13.0
+cuda=/usr/local/cuda-13.5
 url=https://github.com/Niko1221/Strata.git
 
 [[ -x $cuda/bin/nvcc ]] || { echo "missing $cuda/bin/nvcc: install the toolchain first (docs/stack.md)" >&2; exit 1; }
@@ -58,7 +58,7 @@ set +e
                        grep -m1 -E '^project\(strata VERSION' "$dir/src/engine/CMakeLists.txt"
   echo "== build";     echo "${build_s} s with -j $(( $(nproc) / 2 ))"
   echo "== toolchain"; "$cuda/bin/nvcc" --version | tail -n2; cmake --version | head -n1; ninja --version; gcc --version | head -n1
-  echo "== packages";  dpkg-query -W -f '${Package} ${Version}\n' cuda-nvcc-13-0 libcublas-dev-13-0 nvidia-driver-580-server-open
+  echo "== packages";  dpkg-query -W -f '${Package} ${Version}\n' cuda-nvcc-13-5 libcublas-dev-13-5 'nvidia-driver-*-open'
   echo "== cmake";     grep -E '^(CMAKE_BUILD_TYPE|CMAKE_CUDA_ARCHITECTURES|CMAKE_CUDA_COMPILER|CUDAToolkit_ROOT|STRATA_[A-Z0-9_]*|GGML_[A-Z_]*):' \
                          "$dir/build/CMakeCache.txt"
   echo "== files";     ls -l "$exe" "$dir/build"/libstrata_kq.so 2>&1

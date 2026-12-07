@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build NVIDIA's nccl-tests from a release tag against the installed CUDA 13.0 toolkit and NCCL (docs/stack.md),
+# Build NVIDIA's nccl-tests from a release tag against the installed CUDA 13.5 toolkit and NCCL (docs/stack.md),
 # for sm_120 only, without MPI (one process drives both GPUs: all_reduce_perf -g 2).
 #
 #   scripts/build-nccl-tests.sh [tag]        default: v2.22.0
@@ -11,7 +11,7 @@ set -euo pipefail
 tag=${1:-v2.22.0}
 dir=$HOME/nccl-tests/$tag
 src=$dir/src
-cuda=/usr/local/cuda-13.0
+cuda=/usr/local/cuda-13.5
 url=https://github.com/NVIDIA/nccl-tests.git
 
 [[ -x $cuda/bin/nvcc ]] || { echo "missing $cuda/bin/nvcc: install the toolchain first (docs/stack.md)" >&2; exit 1; }

@@ -8,6 +8,9 @@
 # so the check reads what reached the target disk, not the page cache that the copy just
 # filled. The source is deleted only after every file passes.
 set -euo pipefail
+# GNU dd for the O_DIRECT check: Ubuntu 26.04's default dd (uutils 0.10) fails "IO error: Invalid input" on any file
+# whose size is not a multiple of the block size; GNU's is installed there as gnudd (package gnu-coreutils).
+DD=$(command -v gnudd || command -v dd)
 
 src=$(realpath "${1:?model directory}")
 dst=$(realpath "${2:?target parent directory}")/$(basename "$src")
@@ -30,7 +33,7 @@ t=$(date +%s)
 cd "$dst"
 fail=0
 while read -r sum name; do
-  got=$(dd if="$name" iflag=direct bs=16M status=none | sha256sum | cut -d' ' -f1)
+  got=$("$DD" if="$name" iflag=direct bs=16M status=none | sha256sum | cut -d' ' -f1)
   if [[ $got == "$sum" ]]; then echo "$name: OK"; else echo "$name: FAILED ($got)"; fail=1; fi
 done < SHA256SUMS
 echo "verify: $(( $(date +%s) - t )) s"

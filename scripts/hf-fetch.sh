@@ -12,6 +12,9 @@
 # <dest-dir> with REVISION (repo and commit) and SHA256SUMS (SHA-256 of every file, the form
 # scripts/move-model.sh checks) next to them. Needs the hf CLI in ~/venvs/hf.
 set -euo pipefail
+# GNU dd for the O_DIRECT check: Ubuntu 26.04's default dd (uutils 0.10) fails "IO error: Invalid input" on any file
+# whose size is not a multiple of the block size; GNU's is installed there as gnudd (package gnu-coreutils).
+DD=$(command -v gnudd || command -v dd)
 
 repo=${1:?repo}; rev=${2:?revision}; dest=${3:?destination}; shift 3
 (( $# )) || { echo "no files given" >&2; exit 1; }
@@ -47,7 +50,7 @@ echo "download: $(( $(date +%s) - t )) s"
 t=$(date +%s)
 fail=0
 while read -r sum name; do
-  got=$(dd if="$name" iflag=direct bs=16M status=none | sha256sum | cut -d' ' -f1)
+  got=$("$DD" if="$name" iflag=direct bs=16M status=none | sha256sum | cut -d' ' -f1)
   if [[ $got == "$sum" ]]; then echo "$name: OK"; else echo "$name: FAILED ($got)"; fail=1; fi
 done < SHA256SUMS.expected
 while read -r oid name; do

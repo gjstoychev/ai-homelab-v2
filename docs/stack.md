@@ -40,7 +40,7 @@ The engine builds above (llama.cpp ×3, Basalt ×2, Strata ×2, nccl-tests) were
 
 | Path | Disk | Use |
 |---|---|---|
-| `~/models/<name>/` | NVMe (PM9A1). On alpha `~/models` is a symlink to `/mnt/old/home/llama/models`, the old root disk, mounted **read-only**: models there can be run but not added or removed until the disk is remounted read-write or the models move to the new root disk | Models in use. Engines read from here while they run (mmap, expert tiers on SSD), so active models never run from SATA. |
+| `~/models/<name>/` | NVMe (Micron 3400, the root disk on alpha) | Models in use. Engines read from here while they run (mmap, expert tiers on SSD), so active models never run from SATA. |
 | `/mnt/models/<name>/` | SATA (Kingston A400 240 GB), ext4, label `models` | Archive: models not in use but kept for later, the large ones first. Moved back to `~/models` before a run. |
 
 `/mnt/models` is mounted by UUID with `defaults,noatime,nofail` (`/etc/fstab`), so the host still boots without the disk. Models are moved with `scripts/move-model.sh <model-dir> <target-parent>`: it copies the directory with its `REVISION` and `SHA256SUMS`, verifies the checksums on the target with O_DIRECT reads (so it reads the disk, not the page cache the copy just filled) and deletes the source only if every file passes.
@@ -72,6 +72,7 @@ Not built yet.
 
 | Date | Node | Change |
 |---|---|---|
+| 2026-12-07 | alpha | `~/models` (16 directories, 269 GB) copied from the old disk to the root disk and verified (every file of each `SHA256SUMS` with O_DIRECT reads via GNU dd, 168 files OK; the two directories without one against checksums of the source); the symlink to the old disk replaced by the directory. The old disk keeps its copy (read-only). |
 | 2026-12-07 | alpha | `scripts/hf-fetch.sh` and `scripts/move-model.sh` use GNU dd (`gnudd`, package `gnu-coreutils`) for the O_DIRECT checksum check when it exists: Ubuntu 26.04's default `dd` is uutils 0.10.0 (`coreutils-from-uutils`), whose `iflag=direct` fails with "IO error: Invalid input" on any file whose size is not a multiple of the block size, i.e. nearly every file, so every check would have reported FAILED. Plain `dd` stays the fallback. |
 | 2026-12-07 | alpha | Docker storage copied 1:1 from formula's disk (`rsync -aHAX --numeric-ids` of `/var/lib/containerd` and `/var/lib/docker`, Docker stopped; same Docker 29.10.1 on both): all 11 images (the three `local/vllm-openai` tags, semantic router, LiteLLM, Postgres, Redis, SearXNG, alpine), the 5 volumes, the stopped containers; SearXNG up again (restart policy), answering on its loopback port. The fresh install's Docker data is kept as `/var/lib/{docker,containerd}.alpha-fresh-2026-12-07-2001`. |
 | 2026-12-07 | alpha | Python venvs recreated on Python 3.14.4 with the same package versions as on formula (3.12.3): Strata `src/terminal/.venv` (v0.2.21 and v0.2.28-q4lite) and Basalt `src/.venv` (`~/basalt`, `~/basalt-qwen35`) from their pinned `requirements.txt`; `~/venvs/hf` and `~/venvs/vllm-sr` pinned to formula's full package list (unpinned dependencies would otherwise have moved, e.g. `httpx2` 2.16 → 2.18). Every pin has a cp314 wheel; `pip check` clean; imports and `compileall` of the server code pass. |

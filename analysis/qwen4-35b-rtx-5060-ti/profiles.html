@@ -111,8 +111,9 @@ tr.qwen4 .pname { color: var(--accent); }
   <header>
     <div class="eyebrow">formula · 2× RTX 5060 Ti 16 GB · i7-14700 · 64 GB RAM</div>
     <h1>Formula stack profiles, with Qwen4</h1>
-    <p class="lede">All thirteen profiles, ranked for everyday agent work, best first: the eight from the blog post and the five
-      Qwen4-35B-A3B profiles (f9-f13) measured on 4-5 December (f13, f9 with n-gram drafting, added on the 5th in the evening). f10 is the recommended default (green).</p>
+    <p class="lede">All fourteen profiles, ranked for everyday agent work, best first: the eight from the blog post and the six
+      Qwen4-35B-A3B profiles: f9-f13 measured on 4-5 December (f13, f9 with n-gram drafting, added on the 5th in the evening),
+      f14 (f10's model for up to four agents at once) on 12 December. f10 is the recommended default (green).</p>
   </header>
 
   <section>
@@ -170,7 +171,7 @@ tr.qwen4 .pname { color: var(--accent); }
     <div>
       <h3>How they are ranked</h3>
       <p>For one person's agent work: answer quality and agent tasks first, then prompt reading (agents send long
-        prompts), context, and several requests at once. The top four are Qwen4; f6 and f7 (Flash-Next) stay close on
+        prompts), context, and several requests at once. The top six are Qwen4; f6 and f7 (Flash-Next) stay close on
         quality but stop at 128K; everything from f9 up reads a 225K-class prompt 2-6× faster than f4.</p>
     </div>
     <div>
@@ -198,7 +199,10 @@ tr.qwen4 .pname { color: var(--accent); }
     Code (full mode) and OpenCode, three runs of the five core tasks, without search-release (it depends on the search
     engines, blocked during f11's runs); Codex and Qwen Code on f10 and f11 on the same five. Not run: Claude Code's long
     sessions on f9-f13, agents on f12 (f11 has the same model and engine), RAM per backend for f9-f13; for f13 also
-    OpenCode's long session, concurrency, images and grading (it is f9 with one flag). Data and recipes: the files next to this page (<code>data/</code>, <code>recipes/</code>); the tasks are those of the <a href="https://github.com/gjstoychev/ai-homelab-v2/tree/main/analysis/claude-code-local-llm/tasks">claude-code-local-llm package</a>. As of 5 December 2026.
+    OpenCode's long session, concurrency, images and grading (it is f9 with one flag); for f14 the agent tasks, the
+    long session, images and grading (it is f10's model and engine; its 4.3K prompt came from the prefix cache after the
+    first request, so its prompt reading at 4.3K is not shown, and its JSON rows at several requests include that).
+    f14's own comparison: <a href="https://github.com/gjstoychev/ai-homelab-v2/tree/main/analysis/parallel-agents-on-qwen4">parallel-agents-on-qwen4</a>. Data and recipes: the files next to this page (<code>data/</code>, <code>recipes/</code>); the tasks are those of the <a href="https://github.com/gjstoychev/ai-homelab-v2/tree/main/analysis/claude-code-local-llm/tasks">claude-code-local-llm package</a>. As of 12 December 2026.
   </footer>
 </div>
 
@@ -210,6 +214,10 @@ const P = [
     how: "Both, tensor parallel; two sequences, fixed KV", win: 262144, cc: null, oc: 245760,
     tps: "103 / 147", longp: "233K in 49 s", conc: "80 / 121 / 116", concGain: true,
     ccLong: null, ocLong: "24 turns, 6-11 s", tasks: { oc: "15/15", cc: "14/15", note: "Codex 14/15 · Qwen Code 10/15" }, grade: "~4.16", gnote: "of 5, derived (vs f9 +0.28)" },
+  { id: "f14", q4: true, vram: [15532, 15522], full: "single-qwen4-35b-nvfp4-vllm-4seq-262k", model: "Qwen4-35B-A3B NVFP4 + MTP 1", engine: "vLLM (qwen4 build) · n-gram table on disk · 24 GiB KV offloading to RAM",
+    how: "Both, tensor parallel; four sequences, KV spills to host RAM (for several agents at once)", win: 262144, cc: null, oc: 245760,
+    tps: "115 / 133", longp: "231K in 56 s", conc: "81 / 149 / 219", concGain: true,
+    ccLong: null, ocLong: "not run", tasks: { oc: null, cc: null, note: "not run; Qwen Code refactor-hard 3/3 with two long sessions at once" }, grade: "≈ f10", gnote: "same model, engine and weights" },
   { id: "f11", q4: true, vram: [15170, 15076], full: "single-qwen4-35b-strata-262k", model: "Qwen4-35B-A3B UD-Q4_K_XL + MTP", engine: "Strata v0.2.28 q4_lite · effort passed through · images 10/11",
     how: "Both, layer split; every expert in VRAM; two requests", win: 262144, cc: null, oc: 245760,
     tps: "107 / 153", longp: "233K in 38 s", conc: "67 / 94 / 95", concGain: true,
@@ -260,13 +268,15 @@ const P = [
     ccLong: "6 turns, 25.8 s", ocLong: "8 turns, 27 s", tasks: { oc: "11/14", cc: "13/15", note: "3 runs, without search-release" }, grade: "3.25", gnote: "of 5, blind grading" },
 ];
 // speed tables, same order
-const S1 = { f10: ["103 / 147", "0.8 / 6.6 s", "233K in 49 s"], f11: ["107 / 153", "1.3 / 5.7 s", "233K in 38 s"],
+const S1 = { f10: ["103 / 147", "0.8 / 6.6 s", "233K in 49 s"], f14: ["115 / 133", "– / 7.6 s", "231K in 56 s"],
+  f13: ["120 / 150", "1.6 / 12.6 s", "231K in 108 s"], f11: ["107 / 153", "1.3 / 5.7 s", "233K in 38 s"],
   f12: ["100 / 142", "1.3 / 5.8 s", "421K in 78 s"], f9: ["114 / 129", "1.7 / 12.8 s", "230K in 106 s"],
   f6: ["116 / 200", "2.6 / 10.7 s", "111K in 32-37 s"], f7: ["90 / 136", "2.6 / 11.1 s", "111K in 32 s"],
   f4: ["61 / 118", "1.4 / 13.4 s", "225K in 228 s"], f5: ["47 / 124", "1.0 / 5.8 s", "225K in 94 s"],
   f8: ["50 / 50", "5.2 / 37.8 s", "111K in 131 s"], f3: ["54 / 101", "4.1 / 36 s", "225K in 511 s"],
   f1: ["54 / 102", "4.1 / 36 s", "53K in 65 s"], f2: ["53 / 102", "4.1 / 36 s", "110K in 170 s"] };
-const S2 = { f10: ["80/99 · 121/135 · 116/140", "vLLM 2", "28 / 32 s"], f11: ["67/86 · 94/94 · 95/94", "Strata 2", "51.5 / 40.1 s"],
+const S2 = { f10: ["80/99 · 121/135 · 116/140", "vLLM 2", "28 / 32 s"], f14: ["81/125 · 149/241 · 219/381", "vLLM 4", "29.7 / 39.7 s"],
+  f13: ["–", "llama.cpp 1", "–"], f11: ["67/86 · 94/94 · 95/94", "Strata 2", "51.5 / 40.1 s"],
   f12: ["–", "Strata 1", "–"], f9: ["62/67 · 65/70 · 65/70", "llama.cpp 1", "68.5 / 37.4 s"],
   f6: ["52/66 · 53/66 · 52/66", "Basalt 1", "50 / 45 s"], f7: ["47/58 · 56/56 · 66/66", "Strata 4", "62 / 55 s"],
   f4: ["48/72 · 72/100 · 73/100", "vLLM 2", "33 / 47 s"], f5: ["40/83 · 39/81 · 40/86", "Basalt 1", "59 / 50 s"],

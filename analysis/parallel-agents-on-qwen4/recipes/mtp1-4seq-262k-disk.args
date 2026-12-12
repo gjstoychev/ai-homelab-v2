@@ -1,0 +1,38 @@
+local/vllm-openai:qwen4-63a160d
+NCCL_P2P_DISABLE=1
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+VLLM_ALLOW_LONG_MAX_MODEL_LEN=1
+VLLM_USE_RUST_FRONTEND=1
+--served-model-name
+qwen4-vllm
+--tensor-parallel-size
+2
+--disable-flashinfer-autotune
+--disable_custom_all_reduce
+--trust-remote-code
+--kv-cache-dtype
+nvfp4
+--attention-config.indexer_kv_dtype
+fp8
+--max-model-len
+262144
+--max-num-seqs
+4
+--max-num-batched-tokens
+512
+--kv-cache-memory
+1234803097
+--enable-prefix-caching
+--limit-mm-per-prompt
+{"video": 0}
+--speculative-config
+{"method": "mtp", "num_speculative_tokens": 1, "index_share_for_mtp_iteration": true}
+--reasoning-parser
+qwen4
+--tool-call-parser
+qwen4
+--enable-auto-tool-choice
+--default-chat-template-kwargs
+{"reasoning_effort":"high"}
+--engram-config
+{"disk_offload": true}

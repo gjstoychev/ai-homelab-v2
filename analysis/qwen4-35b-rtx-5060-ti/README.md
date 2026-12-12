@@ -9,6 +9,16 @@ The question: which engine and two-GPU mode give Qwen4-35B-A3B the best speed on
 long prompts and for several requests; and is it a better agent than the eight earlier profiles of
 [Claude Code on local models](https://gshell.dev/blog/claude-code-local-llm/)?
 
+## Update (2026-12-12): f14, several agents at once
+
+f14 is f10's model and engine set up for up to four agents at once: four sequences, one MTP draft token instead of
+three, the n-gram table read from disk instead of pinned in host RAM, and 24 GiB of KV offloading to host RAM. Its
+own comparison, with the configurations that led to it and real agent sessions, is a separate package:
+[parallel-agents-on-qwen4](../parallel-agents-on-qwen4/). Measured here as the others (same scripts): 4.3K prose /
+JSON 115 / 133 tokens per second, a 32K prompt in 7.6 s, a 231K prompt in 56 s, 1 / 2 / 4 requests at once 81 / 149 /
+219 total prose t/s. f14 is a row in `profiles.csv` and in `profiles.html`; its runs are not in `data/`. Not run on it:
+the agent tasks, the long session, images and grading (the same model, engine and weights as f10).
+
 ## Update (2026-12-05, evening): f13, n-gram drafting
 
 f13 is f9 with one flag changed: `--spec-type draft-mtp,ngram-mod` instead of `draft-mtp` (llama.cpp v1.1.1; n-gram
@@ -92,7 +102,7 @@ both low and high, and **the hard-prompt grades of f9-f11 are the mean of low an
 | Path | What |
 |---|---|
 | `profiles.html` | all comparisons on one page (open it in a browser; it needs Google Fonts, falls back without) |
-| `data/profiles.csv` | the thirteen profiles, ranked: model, engine, GPUs, VRAM after the switch, window, speed, concurrency, long session, agent tasks, grade (as shown and raw) |
+| `data/profiles.csv` | the fourteen profiles, ranked: model, engine, GPUs, VRAM after the switch, window, speed, concurrency, long session, agent tasks, grade (as shown and raw) |
 | `data/speed.csv` | per profile: one chat, prompt reading, longest prompt, requests at once, three agents at once |
 | `data/engine-configs.csv` | phases B and D: one row per configuration, with its result, speed, MTP acceptance, long prompts, peak VRAM and full arguments |
 | `data/hard-set.csv` | every hard-prompt answer of f9, vLLM and f11 at low and high: finished, reasoning tokens, seconds |

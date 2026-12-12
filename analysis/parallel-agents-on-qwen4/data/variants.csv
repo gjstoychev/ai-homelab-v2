@@ -1,0 +1,18 @@
+config,label,engine,mtp_draft_tokens,sequences,context,kv_gib_per_gpu,kv_pool_tokens,ngram_table_on_disk,kv_offload_gib,started,host_anon_gib_max,host_shmem_gib_max,note
+f10,f10,vLLM,3,2,262144,1.15,267121,false,0,true,5.5,32.1,baseline: the earlier post's f10
+f10-4seq-128k,v4a,vLLM,3,4,131072,1.15,,false,0,true,6.0,32.1,
+f10-4seq-128k-kv13,,vLLM,3,4,131072,1.3,,false,0,false,,,out of memory in CUDA graph capture
+f10-4seq-128k-kv15,,vLLM,3,4,131072,1.5,,false,0,false,,,out of memory in CUDA graph capture
+nomtp-4seq-128k-kv18,v5a,vLLM,none,4,131072,1.8,455555,false,0,true,2.5,32.1,
+mtp1-4seq-128k,v5b,vLLM,1,4,131072,1.15,247249,false,0,true,4.8,32.1,
+mtp1-4seq-262k,v5c,vLLM,1,4,262144,1.15,290106,false,0,true,6.0,32.1,
+mtp1-4seq-262k-kv16,,vLLM,1,4,262144,1.6,,false,0,false,,,out of memory in CUDA graph capture
+mtp1-4seq-128k-kv16,,vLLM,1,4,131072,1.6,,false,0,false,,,out of memory in CUDA graph capture
+nomtp-4seq-262k-kv22,v5d,vLLM,none,4,262144,2.2,635335,false,0,true,4.7,32.1,
+mtp1-4seq-262k-disk,v6a,vLLM,1,4,262144,1.15,290106,true,0,true,8.5,0.1,
+dynmtp-4seq-262k-disk,v5f,vLLM,"3 (1 request), 1 (2-4)",4,262144,1.15,267121,true,0,true,8.6,0.1,
+mtp1-4seq-262k-disk-kvoff24,v5g,vLLM,1,4,262144,1.15,290106,true,24,true,8.5,24.1,the chosen profile
+dynmtp-4seq-262k-disk-kvoff24,v5h,vLLM,"3 (1 request), 1 (2-4)",4,262144,1.15,267121,true,24,true,8.6,24.1,
+lcpp-np4-262k,,llama.cpp,1,4,262144,,262144,,0,false,,,MTP draft context out of memory at the default -ub
+lcpp-np4-262k-ub256,v7a,llama.cpp,1,4,262144,,262144,,0,true,8.4,0.7,-ub 256; shared 262K pool (-kvu)
+lcpp-np4-262k-nomtp,v7b,llama.cpp,none,4,262144,,262144,,0,true,7.6,0.5,shared 262K pool (-kvu)

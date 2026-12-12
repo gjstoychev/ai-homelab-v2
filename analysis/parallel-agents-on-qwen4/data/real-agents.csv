@@ -1,0 +1,19 @@
+config,run,session,kind,turns,wall_s,main_requests,side_requests,failed_requests,tool_errors,max_prompt_tokens,output_tokens,check,run_wall_s,run_output_tps_all,run_decode_tps_per_seq,run_ttft_mean_s,run_prompt_tokens,run_cached_gpu,run_cached_host,run_mtp_acceptance,run_preemptions,run_peak_kv_usage
+mtp1-4seq-262k-disk-kvoff24,r1,s1,coding task (refactor-hard),1,357.5,12,1,0,1,37844,15928,REFACTOR: PASS,872.0,81.2,62.6,5.59,10159975,0.443,0.32,0.837,0,0.988
+mtp1-4seq-262k-disk-kvoff24,r1,s2,long reading session,16,872.5,40,16,0,0,176429,36378,,872.0,81.2,62.6,5.59,10159975,0.443,0.32,0.837,0,0.988
+mtp1-4seq-262k-disk-kvoff24,r1,s3,"long reading session, reversed order",19,684.7,46,19,0,0,162344,18514,,872.0,81.2,62.6,5.59,10159975,0.443,0.32,0.837,0,0.988
+mtp1-4seq-262k-disk-kvoff24,r2,s1,coding task (refactor-hard),1,410.6,13,1,0,0,37751,16898,REFACTOR: PASS,764.0,74.6,53.5,5.77,10101816,0.439,0.326,0.835,0,0.958
+mtp1-4seq-262k-disk-kvoff24,r2,s2,long reading session,16,708.5,41,16,0,0,163514,19657,,764.0,74.6,53.5,5.77,10101816,0.439,0.326,0.835,0,0.958
+mtp1-4seq-262k-disk-kvoff24,r2,s3,"long reading session, reversed order",19,763.6,46,19,0,0,163564,20429,,764.0,74.6,53.5,5.77,10101816,0.439,0.326,0.835,0,0.958
+mtp1-4seq-262k-disk-kvoff24,r3,s1,coding task (refactor-hard),1,438.6,14,1,0,0,38146,17592,REFACTOR: PASS,788.0,77.8,54.8,5.7,10294679,0.456,0.311,0.841,0,0.964
+mtp1-4seq-262k-disk-kvoff24,r3,s2,long reading session,16,788.2,40,20,0,0,167004,24803,,788.0,77.8,54.8,5.7,10294679,0.456,0.311,0.841,0,0.964
+mtp1-4seq-262k-disk-kvoff24,r3,s3,"long reading session, reversed order",19,723.4,46,19,0,0,163718,18897,,788.0,77.8,54.8,5.7,10294679,0.456,0.311,0.841,0,0.964
+nomtp-4seq-262k-kv22,r1,s1,coding task (refactor-hard),1,544.8,13,1,0,0,40315,20515,REFACTOR: PASS,978.0,84.0,46.8,4.02,12144100,0.767,0.0,,0,0.503
+nomtp-4seq-262k-kv22,r1,s2,long reading session,16,978.2,40,49,0,0,167243,33285,,978.0,84.0,46.8,4.02,12144100,0.767,0.0,,0,0.503
+nomtp-4seq-262k-kv22,r1,s3,"long reading session, reversed order",19,906.3,47,19,0,0,173689,28338,,978.0,84.0,46.8,4.02,12144100,0.767,0.0,,0,0.503
+nomtp-4seq-262k-kv22,r2,s1,coding task (refactor-hard),1,528.3,11,1,0,0,36615,16131,REFACTOR: PASS,695.0,71.5,39.5,4.32,9803795,0.756,0.0,,0,0.494
+nomtp-4seq-262k-kv22,r2,s2,long reading session,16,644.2,40,16,0,0,158738,16047,,695.0,71.5,39.5,4.32,9803795,0.756,0.0,,0,0.494
+nomtp-4seq-262k-kv22,r2,s3,"long reading session, reversed order",19,695.2,46,19,0,0,161754,17533,,695.0,71.5,39.5,4.32,9803795,0.756,0.0,,0,0.494
+nomtp-4seq-262k-kv22,r3,s1,coding task (refactor-hard),1,776.0,13,1,0,0,45899,24773,REFACTOR: PASS,832.0,81.8,39.5,4.33,10669324,0.745,0.0,,0,0.555
+nomtp-4seq-262k-kv22,r3,s2,long reading session,16,831.9,45,18,0,0,165455,23258,,832.0,81.8,39.5,4.33,10669324,0.745,0.0,,0,0.555
+nomtp-4seq-262k-kv22,r3,s3,"long reading session, reversed order",19,765.7,46,19,0,0,163694,20027,,832.0,81.8,39.5,4.33,10669324,0.745,0.0,,0,0.555

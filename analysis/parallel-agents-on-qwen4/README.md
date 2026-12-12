@@ -3,7 +3,7 @@
 How to serve one local Qwen4-35B-A3B to several coding agents at once on 2× RTX 5060 Ti 16 GB: sequences (slots),
 MTP depth, KV cache size, the n-gram table in host RAM or on disk, and KV offloading to host RAM; measured with an
 agent-shaped synthetic load and with real Qwen Code sessions. Measured 2026-12-11 to 2026-12-12. The post:
-[Parallel agents on Qwen4](https://gshell.dev/blog/parallel-agents-on-qwen4/) (link live once published).
+[Parallel agents on Qwen4](https://gshell.dev/blog/parallel-agents-on-qwen4/).
 
 ## The question
 
@@ -29,7 +29,7 @@ Every vLLM configuration keeps the base of f10 from [the Qwen4 post](https://gsh
 
 | Path | What |
 |---|---|
-| `configs.html` | all tables on one page (open it in a browser; it needs Google Fonts, falls back without) |
+| `configs.html` | all tables on one page (open it in a browser; it needs Google Fonts, falls back without; also at [gshell.dev](https://gshell.dev/blog/parallel-agents-on-qwen4/configs.html)) |
 | `data/variants.csv` | every configuration tried, including those that did not start: engine, MTP draft tokens, sequences, context, KV GiB per GPU, KV pool in tokens (from vLLM's log), n-gram table on disk, KV offload GiB, the largest anonymous and shared host memory of the server while it ran |
 | `data/synthetic.csv` | one row per configuration and scenario (1-4 sessions, 4 long sessions, one ~225K prompt): output t/s of all sessions, median decode t/s per request, TTFT median and max, peak running / waiting, peak KV usage, preemptions, prefix cache hit rate, MTP acceptance |
 | `data/real-agents.csv` | one row per session and run: wall time, requests, failures, largest prompt, output tokens, the task's check; and the run's server numbers (decode t/s per sequence, mean TTFT, prompt tokens served from the GPU cache and from host RAM, MTP acceptance, preemptions) |

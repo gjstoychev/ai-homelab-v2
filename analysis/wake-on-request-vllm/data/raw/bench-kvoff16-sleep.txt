@@ -1,0 +1,7 @@
+{"label": "kvoff16-sleep-s1", "wall_s": 30.7, "aggregate_output_tps": 104.1, "decode_tps_median": 127.4, "ttft_median_s": 0.8, "ttft_max_s": 1.03, "prompt_tokens_last_turn_max": 41708, "peak_kv_usage": 0.23030303030303034, "preemptions": 0.0, "prefix_cache_hit_rate": 0.906, "errors": 0}
+{"label": "kvoff16-sleep-s4", "wall_s": 69.4, "aggregate_output_tps": 184.5, "decode_tps_median": 65.6, "ttft_median_s": 0.94, "ttft_max_s": 16.58, "prompt_tokens_last_turn_max": 43089, "peak_kv_usage": 0.6787878787878787, "preemptions": 0.0, "prefix_cache_hit_rate": 0.845, "errors": 0}
+{"label": "kvoff16-sleep-long-a", "wall_s": 99.5, "aggregate_output_tps": 128.7, "decode_tps_median": 50.9, "ttft_median_s": 4.63, "ttft_max_s": 10.74, "prompt_tokens_last_turn_max": 90387, "peak_kv_usage": 0.9454545454545454, "preemptions": 0.0, "prefix_cache_hit_rate": 0.291, "errors": 0}
+{"label": "kvoff16-sleep-long-b", "wall_s": 97.6, "aggregate_output_tps": 131.1, "decode_tps_median": 50.8, "ttft_median_s": 3.49, "ttft_max_s": 10.62, "prompt_tokens_last_turn_max": 90336, "peak_kv_usage": 0.9757575757575757, "preemptions": 0.0, "prefix_cache_hit_rate": 0.341, "errors": 0}
+MemAvailable: 8755452 kB Cached: 24584232 kB AnonPages: 36740544 kB Shmem: 16911436 kB
+run 2 105.9 129.9
+run 3 106.0 129.6

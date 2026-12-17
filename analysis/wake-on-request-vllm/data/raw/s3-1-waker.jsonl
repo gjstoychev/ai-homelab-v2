@@ -1,0 +1,4 @@
+{"t": 1797445223.801, "kind": "armed", "host": "alpha"}
+{"t": 1797445377.133, "kind": "down", "seconds_since_armed": 153.3}
+{"t": 1797445407.133, "kind": "magic_packet"}
+{"t": 1797445421.602, "kind": "port", "seconds_after_packet": 14.5}

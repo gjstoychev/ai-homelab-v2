@@ -1,0 +1,8 @@
+{"t": 1797446286.035, "kind": "armed", "node": "alpha", "cycles": 2}
+{"t": 1797446417.301, "kind": "down", "cycle": 1}
+{"t": 1797446447.302, "kind": "magic_packet", "cycle": 1}
+{"t": 1797446463.108, "kind": "port", "cycle": 1, "seconds_after_packet": 15.8}
+{"t": 1797446517.714, "kind": "down", "cycle": 2}
+{"t": 1797446547.714, "kind": "magic_packet", "cycle": 2}
+{"t": 1797446562.685, "kind": "port", "cycle": 2, "seconds_after_packet": 15.0}
+{"t": 1797446562.685, "kind": "done"}

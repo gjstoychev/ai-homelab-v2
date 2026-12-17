@@ -1,0 +1,133 @@
+{"t": 1797445731.487, "kind": "start", "cycles": 5, "suspend": true, "no_vllm_sleep": false, "level": 1, "reset_connector": "false", "prompt_lines": 2000, "pause": 20}
+{"t": 1797445731.724, "kind": "chat", "label": "long-warm", "ttft_s": 0.12, "total_s": 0.237, "prompt_tokens": 53233, "completion_tokens": 16, "decode_tps": 128.4, "sha": "32f7bbe0f4ba", "text_head": "**01040** (sensor 70 read 10"}
+{"t": 1797445731.724, "kind": "cycle", "n": 1}
+{"t": 1797445731.936, "kind": "chat", "label": "long-before", "ttft_s": 0.093, "total_s": 0.21, "prompt_tokens": 53233, "completion_tokens": 16, "decode_tps": 127.9, "sha": "eeb13c43b2d3", "text_head": "**Record 00393** \u2014 sensor 5 read **9"}
+{"t": 1797445735.577, "kind": "chat", "label": "decode-before", "ttft_s": 0.063, "total_s": 3.64, "prompt_tokens": 41, "completion_tokens": 512, "decode_tps": 142.9, "sha": "cd99c8b0e7af", "text_head": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 1"}
+{"t": 1797445735.656, "kind": "chat", "label": "golden-before", "ttft_s": 0.051, "total_s": 0.079, "prompt_tokens": 39, "completion_tokens": 4, "decode_tps": 107.1, "sha": "a934c244755c", "text_head": "391"}
+{"t": 1797445735.748, "kind": "chat", "label": "golden-before", "ttft_s": 0.064, "total_s": 0.092, "prompt_tokens": 35, "completion_tokens": 4, "decode_tps": 106.6, "sha": "bb866952a867", "text_head": "Sofia"}
+{"t": 1797445735.839, "kind": "chat", "label": "golden-before", "ttft_s": 0.063, "total_s": 0.091, "prompt_tokens": 42, "completion_tokens": 4, "decode_tps": 107.0, "sha": "62e66f3e9936", "text_head": "643"}
+{"t": 1797445735.931, "kind": "chat", "label": "golden-before", "ttft_s": 0.063, "total_s": 0.091, "prompt_tokens": 41, "completion_tokens": 5, "decode_tps": 143.4, "sha": "e39eef82f61b", "text_head": "1024"}
+{"t": 1797445736.008, "kind": "chat", "label": "golden-before", "ttft_s": 0.063, "total_s": 0.077, "prompt_tokens": 36, "completion_tokens": 3, "decode_tps": 142.5, "sha": "6a7367ef7970", "text_head": "Mercury"}
+{"t": 1797445736.008, "kind": "checks", "when": "before", "long_right": false, "long_prefix_hits": {"prefix_cache_hits_total": 52800.0, "external_prefix_cache_hits_total": 0.0}, "decode_sha": "cd99c8b0e7af", "golden_right": 5, "golden_total": 5}
+{"t": 1797445736.034, "kind": "memory", "label": "awake", "gpu_mib": [15636, 15636], "meminfo_mib": {"MemAvailable": 12042, "Cached": 21362, "AnonPages": 36536, "Shmem": 12420}}
+{"t": 1797445737.392, "kind": "sleep", "seconds": 1.36, "status": 200}
+{"t": 1797445737.416, "kind": "memory", "label": "asleep", "gpu_mib": [764, 764], "meminfo_mib": {"MemAvailable": 12047, "Cached": 21362, "AnonPages": 36536, "Shmem": 12420}}
+{"t": 1797445737.432, "kind": "suspend_requested"}
+{"t": 1797445786.889, "kind": "suspend", "t_request": 1797445737.432, "events": {"nvidia_suspend_start": 1797445737.455, "nvidia_suspend_end": 1797445737.499, "performing": 1797445737.541, "returned": 1797445786.543, "nvidia_resume_start": 1797445786.552, "nvidia_resume_end": 1797445786.577}, "xid_nvrm": 0, "warnings": 0}
+{"t": 1797445786.889, "kind": "disk", "window": "sleep to resume", "mib": {"nvme1n1": {"read": 0.0, "written": 0.0}, "nvme0n1": {"read": 14.5, "written": 734.5}}}
+{"t": 1797445788.115, "kind": "wake_up", "seconds": 1.23, "status": 200, "body": "{\"status\":\"awake\",\"tags\":null}"}
+{"t": 1797445788.115, "kind": "serving"}
+{"t": 1797445788.138, "kind": "memory", "label": "woken", "gpu_mib": [15428, 15428], "meminfo_mib": {"MemAvailable": 11911, "Cached": 21425, "AnonPages": 36576, "Shmem": 12420}}
+{"t": 1797445788.373, "kind": "chat", "label": "long-after", "ttft_s": 0.116, "total_s": 0.234, "prompt_tokens": 53233, "completion_tokens": 16, "decode_tps": 128.0, "sha": "67c4e2ed93b0", "text_head": "**01040** \u2014 sensor 70 read **10"}
+{"t": 1797445792.001, "kind": "chat", "label": "decode-after", "ttft_s": 0.051, "total_s": 3.627, "prompt_tokens": 41, "completion_tokens": 512, "decode_tps": 142.9, "sha": "cd99c8b0e7af", "text_head": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 1"}
+{"t": 1797445792.082, "kind": "chat", "label": "golden-after", "ttft_s": 0.053, "total_s": 0.08, "prompt_tokens": 39, "completion_tokens": 4, "decode_tps": 107.6, "sha": "a934c244755c", "text_head": "391"}
+{"t": 1797445792.175, "kind": "chat", "label": "golden-after", "ttft_s": 0.065, "total_s": 0.093, "prompt_tokens": 35, "completion_tokens": 4, "decode_tps": 107.2, "sha": "bb866952a867", "text_head": "Sofia"}
+{"t": 1797445792.269, "kind": "chat", "label": "golden-after", "ttft_s": 0.066, "total_s": 0.094, "prompt_tokens": 42, "completion_tokens": 4, "decode_tps": 107.3, "sha": "62e66f3e9936", "text_head": "643"}
+{"t": 1797445792.363, "kind": "chat", "label": "golden-after", "ttft_s": 0.066, "total_s": 0.094, "prompt_tokens": 41, "completion_tokens": 5, "decode_tps": 143.1, "sha": "e39eef82f61b", "text_head": "1024"}
+{"t": 1797445792.443, "kind": "chat", "label": "golden-after", "ttft_s": 0.066, "total_s": 0.079, "prompt_tokens": 36, "completion_tokens": 3, "decode_tps": 144.0, "sha": "6a7367ef7970", "text_head": "Mercury"}
+{"t": 1797445792.443, "kind": "checks", "when": "after", "long_right": true, "long_prefix_hits": {"prefix_cache_hits_total": 0.0, "external_prefix_cache_hits_total": 52800.0}, "decode_sha": "cd99c8b0e7af", "golden_right": 5, "golden_total": 5}
+{"t": 1797445812.443, "kind": "cycle", "n": 2}
+{"t": 1797445812.677, "kind": "chat", "label": "long-before", "ttft_s": 0.113, "total_s": 0.229, "prompt_tokens": 53233, "completion_tokens": 16, "decode_tps": 128.9, "sha": "32f7bbe0f4ba", "text_head": "**01040** (sensor 70 read 10"}
+{"t": 1797445816.305, "kind": "chat", "label": "decode-before", "ttft_s": 0.051, "total_s": 3.627, "prompt_tokens": 41, "completion_tokens": 512, "decode_tps": 142.9, "sha": "cd99c8b0e7af", "text_head": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 1"}
+{"t": 1797445816.383, "kind": "chat", "label": "golden-before", "ttft_s": 0.051, "total_s": 0.079, "prompt_tokens": 39, "completion_tokens": 4, "decode_tps": 107.1, "sha": "a934c244755c", "text_head": "391"}
+{"t": 1797445816.475, "kind": "chat", "label": "golden-before", "ttft_s": 0.064, "total_s": 0.092, "prompt_tokens": 35, "completion_tokens": 4, "decode_tps": 106.8, "sha": "bb866952a867", "text_head": "Sofia"}
+{"t": 1797445816.567, "kind": "chat", "label": "golden-before", "ttft_s": 0.064, "total_s": 0.091, "prompt_tokens": 42, "completion_tokens": 4, "decode_tps": 107.6, "sha": "62e66f3e9936", "text_head": "643"}
+{"t": 1797445816.659, "kind": "chat", "label": "golden-before", "ttft_s": 0.064, "total_s": 0.092, "prompt_tokens": 41, "completion_tokens": 5, "decode_tps": 144.3, "sha": "e39eef82f61b", "text_head": "1024"}
+{"t": 1797445816.736, "kind": "chat", "label": "golden-before", "ttft_s": 0.064, "total_s": 0.077, "prompt_tokens": 36, "completion_tokens": 3, "decode_tps": 144.9, "sha": "6a7367ef7970", "text_head": "Mercury"}
+{"t": 1797445816.736, "kind": "checks", "when": "before", "long_right": true, "long_prefix_hits": {"prefix_cache_hits_total": 52800.0, "external_prefix_cache_hits_total": 0.0}, "decode_sha": "cd99c8b0e7af", "golden_right": 5, "golden_total": 5}
+{"t": 1797445816.764, "kind": "memory", "label": "awake", "gpu_mib": [15636, 15636], "meminfo_mib": {"MemAvailable": 11981, "Cached": 21671, "AnonPages": 36592, "Shmem": 12420}}
+{"t": 1797445818.121, "kind": "sleep", "seconds": 1.36, "status": 200}
+{"t": 1797445818.143, "kind": "memory", "label": "asleep", "gpu_mib": [764, 764], "meminfo_mib": {"MemAvailable": 11998, "Cached": 21671, "AnonPages": 36592, "Shmem": 12420}}
+{"t": 1797445818.149, "kind": "suspend_requested"}
+{"t": 1797445867.842, "kind": "suspend", "t_request": 1797445818.149, "events": {"nvidia_suspend_start": 1797445818.165, "nvidia_suspend_end": 1797445818.201, "performing": 1797445818.245, "returned": 1797445867.499, "nvidia_resume_start": 1797445867.51, "nvidia_resume_end": 1797445867.533}, "xid_nvrm": 0, "warnings": 0}
+{"t": 1797445867.842, "kind": "disk", "window": "sleep to resume", "mib": {"nvme1n1": {"read": 0.0, "written": 0.0}, "nvme0n1": {"read": 11.0, "written": 734.7}}}
+{"t": 1797445869.064, "kind": "wake_up", "seconds": 1.22, "status": 200, "body": "{\"status\":\"awake\",\"tags\":null}"}
+{"t": 1797445869.064, "kind": "serving"}
+{"t": 1797445869.086, "kind": "memory", "label": "woken", "gpu_mib": [15428, 15428], "meminfo_mib": {"MemAvailable": 11906, "Cached": 21478, "AnonPages": 36598, "Shmem": 12420}}
+{"t": 1797445869.267, "kind": "chat", "label": "long-after", "ttft_s": 0.119, "total_s": 0.179, "prompt_tokens": 53233, "completion_tokens": 8, "decode_tps": 116.4, "sha": "3483094f5602", "text_head": "**01040**"}
+{"t": 1797445872.904, "kind": "chat", "label": "decode-after", "ttft_s": 0.063, "total_s": 3.637, "prompt_tokens": 41, "completion_tokens": 512, "decode_tps": 143.0, "sha": "cd99c8b0e7af", "text_head": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 1"}
+{"t": 1797445872.983, "kind": "chat", "label": "golden-after", "ttft_s": 0.051, "total_s": 0.079, "prompt_tokens": 39, "completion_tokens": 4, "decode_tps": 107.0, "sha": "a934c244755c", "text_head": "391"}
+{"t": 1797445873.075, "kind": "chat", "label": "golden-after", "ttft_s": 0.064, "total_s": 0.092, "prompt_tokens": 35, "completion_tokens": 4, "decode_tps": 107.2, "sha": "bb866952a867", "text_head": "Sofia"}
+{"t": 1797445873.167, "kind": "chat", "label": "golden-after", "ttft_s": 0.064, "total_s": 0.092, "prompt_tokens": 42, "completion_tokens": 4, "decode_tps": 107.2, "sha": "62e66f3e9936", "text_head": "643"}
+{"t": 1797445873.259, "kind": "chat", "label": "golden-after", "ttft_s": 0.063, "total_s": 0.091, "prompt_tokens": 41, "completion_tokens": 5, "decode_tps": 143.1, "sha": "e39eef82f61b", "text_head": "1024"}
+{"t": 1797445873.336, "kind": "chat", "label": "golden-after", "ttft_s": 0.063, "total_s": 0.077, "prompt_tokens": 36, "completion_tokens": 3, "decode_tps": 141.2, "sha": "6a7367ef7970", "text_head": "Mercury"}
+{"t": 1797445873.336, "kind": "checks", "when": "after", "long_right": true, "long_prefix_hits": {"prefix_cache_hits_total": 0.0, "external_prefix_cache_hits_total": 52800.0}, "decode_sha": "cd99c8b0e7af", "golden_right": 5, "golden_total": 5}
+{"t": 1797445893.336, "kind": "cycle", "n": 3}
+{"t": 1797445893.575, "kind": "chat", "label": "long-before", "ttft_s": 0.113, "total_s": 0.235, "prompt_tokens": 53233, "completion_tokens": 16, "decode_tps": 123.5, "sha": "e0a01010b4b8", "text_head": "**Record 00393** (sensor 5 read 9"}
+{"t": 1797445897.203, "kind": "chat", "label": "decode-before", "ttft_s": 0.05, "total_s": 3.626, "prompt_tokens": 41, "completion_tokens": 512, "decode_tps": 142.9, "sha": "cd99c8b0e7af", "text_head": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 1"}
+{"t": 1797445897.282, "kind": "chat", "label": "golden-before", "ttft_s": 0.051, "total_s": 0.079, "prompt_tokens": 39, "completion_tokens": 4, "decode_tps": 107.0, "sha": "a934c244755c", "text_head": "391"}
+{"t": 1797445897.374, "kind": "chat", "label": "golden-before", "ttft_s": 0.064, "total_s": 0.092, "prompt_tokens": 35, "completion_tokens": 4, "decode_tps": 106.7, "sha": "bb866952a867", "text_head": "Sofia"}
+{"t": 1797445897.466, "kind": "chat", "label": "golden-before", "ttft_s": 0.064, "total_s": 0.092, "prompt_tokens": 42, "completion_tokens": 4, "decode_tps": 106.8, "sha": "62e66f3e9936", "text_head": "643"}
+{"t": 1797445897.557, "kind": "chat", "label": "golden-before", "ttft_s": 0.064, "total_s": 0.091, "prompt_tokens": 41, "completion_tokens": 5, "decode_tps": 145.0, "sha": "e39eef82f61b", "text_head": "1024"}
+{"t": 1797445897.635, "kind": "chat", "label": "golden-before", "ttft_s": 0.063, "total_s": 0.077, "prompt_tokens": 36, "completion_tokens": 3, "decode_tps": 142.9, "sha": "6a7367ef7970", "text_head": "Mercury"}
+{"t": 1797445897.635, "kind": "checks", "when": "before", "long_right": false, "long_prefix_hits": {"prefix_cache_hits_total": 52800.0, "external_prefix_cache_hits_total": 0.0}, "decode_sha": "cd99c8b0e7af", "golden_right": 5, "golden_total": 5}
+{"t": 1797445897.66, "kind": "memory", "label": "awake", "gpu_mib": [15636, 15636], "meminfo_mib": {"MemAvailable": 11988, "Cached": 21479, "AnonPages": 36597, "Shmem": 12421}}
+{"t": 1797445899.014, "kind": "sleep", "seconds": 1.35, "status": 200}
+{"t": 1797445899.037, "kind": "memory", "label": "asleep", "gpu_mib": [764, 764], "meminfo_mib": {"MemAvailable": 12004, "Cached": 21479, "AnonPages": 36597, "Shmem": 12421}}
+{"t": 1797445899.043, "kind": "suspend_requested"}
+{"t": 1797445948.834, "kind": "suspend", "t_request": 1797445899.043, "events": {"nvidia_suspend_start": 1797445899.05, "nvidia_suspend_end": 1797445899.071, "performing": 1797445899.078, "returned": 1797445948.499, "nvidia_resume_start": 1797445948.508, "nvidia_resume_end": 1797445948.52}, "xid_nvrm": 0, "warnings": 0}
+{"t": 1797445948.834, "kind": "disk", "window": "sleep to resume", "mib": {"nvme1n1": {"read": 0.0, "written": 0.0}, "nvme0n1": {"read": 10.9, "written": 733.7}}}
+{"t": 1797445950.051, "kind": "wake_up", "seconds": 1.22, "status": 200, "body": "{\"status\":\"awake\",\"tags\":null}"}
+{"t": 1797445950.051, "kind": "serving"}
+{"t": 1797445950.074, "kind": "memory", "label": "woken", "gpu_mib": [15428, 15428], "meminfo_mib": {"MemAvailable": 11881, "Cached": 21480, "AnonPages": 36619, "Shmem": 12421}}
+{"t": 1797445950.325, "kind": "chat", "label": "long-after", "ttft_s": 0.118, "total_s": 0.249, "prompt_tokens": 53233, "completion_tokens": 16, "decode_tps": 114.2, "sha": "eeb13c43b2d3", "text_head": "**Record 00393** \u2014 sensor 5 read **9"}
+{"t": 1797445953.963, "kind": "chat", "label": "decode-after", "ttft_s": 0.063, "total_s": 3.637, "prompt_tokens": 41, "completion_tokens": 512, "decode_tps": 143.0, "sha": "cd99c8b0e7af", "text_head": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 1"}
+{"t": 1797445954.042, "kind": "chat", "label": "golden-after", "ttft_s": 0.05, "total_s": 0.079, "prompt_tokens": 39, "completion_tokens": 4, "decode_tps": 106.9, "sha": "a934c244755c", "text_head": "391"}
+{"t": 1797445954.133, "kind": "chat", "label": "golden-after", "ttft_s": 0.063, "total_s": 0.091, "prompt_tokens": 35, "completion_tokens": 4, "decode_tps": 108.0, "sha": "bb866952a867", "text_head": "Sofia"}
+{"t": 1797445954.224, "kind": "chat", "label": "golden-after", "ttft_s": 0.063, "total_s": 0.091, "prompt_tokens": 42, "completion_tokens": 4, "decode_tps": 107.7, "sha": "62e66f3e9936", "text_head": "643"}
+{"t": 1797445954.315, "kind": "chat", "label": "golden-after", "ttft_s": 0.063, "total_s": 0.091, "prompt_tokens": 41, "completion_tokens": 5, "decode_tps": 143.4, "sha": "e39eef82f61b", "text_head": "1024"}
+{"t": 1797445954.392, "kind": "chat", "label": "golden-after", "ttft_s": 0.063, "total_s": 0.077, "prompt_tokens": 36, "completion_tokens": 3, "decode_tps": 143.2, "sha": "6a7367ef7970", "text_head": "Mercury"}
+{"t": 1797445954.392, "kind": "checks", "when": "after", "long_right": false, "long_prefix_hits": {"prefix_cache_hits_total": 0.0, "external_prefix_cache_hits_total": 52800.0}, "decode_sha": "cd99c8b0e7af", "golden_right": 5, "golden_total": 5}
+{"t": 1797445974.392, "kind": "cycle", "n": 4}
+{"t": 1797445974.615, "kind": "chat", "label": "long-before", "ttft_s": 0.104, "total_s": 0.221, "prompt_tokens": 53233, "completion_tokens": 16, "decode_tps": 128.5, "sha": "32f7bbe0f4ba", "text_head": "**01040** (sensor 70 read 10"}
+{"t": 1797445978.243, "kind": "chat", "label": "decode-before", "ttft_s": 0.052, "total_s": 3.627, "prompt_tokens": 41, "completion_tokens": 512, "decode_tps": 142.9, "sha": "cd99c8b0e7af", "text_head": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 1"}
+{"t": 1797445978.323, "kind": "chat", "label": "golden-before", "ttft_s": 0.051, "total_s": 0.081, "prompt_tokens": 39, "completion_tokens": 4, "decode_tps": 101.4, "sha": "a934c244755c", "text_head": "391"}
+{"t": 1797445978.416, "kind": "chat", "label": "golden-before", "ttft_s": 0.065, "total_s": 0.092, "prompt_tokens": 35, "completion_tokens": 4, "decode_tps": 107.7, "sha": "bb866952a867", "text_head": "Sofia"}
+{"t": 1797445978.509, "kind": "chat", "label": "golden-before", "ttft_s": 0.065, "total_s": 0.093, "prompt_tokens": 42, "completion_tokens": 4, "decode_tps": 107.0, "sha": "62e66f3e9936", "text_head": "643"}
+{"t": 1797445978.602, "kind": "chat", "label": "golden-before", "ttft_s": 0.065, "total_s": 0.093, "prompt_tokens": 41, "completion_tokens": 5, "decode_tps": 143.6, "sha": "e39eef82f61b", "text_head": "1024"}
+{"t": 1797445978.68, "kind": "chat", "label": "golden-before", "ttft_s": 0.064, "total_s": 0.078, "prompt_tokens": 36, "completion_tokens": 3, "decode_tps": 143.3, "sha": "6a7367ef7970", "text_head": "Mercury"}
+{"t": 1797445978.68, "kind": "checks", "when": "before", "long_right": true, "long_prefix_hits": {"prefix_cache_hits_total": 52800.0, "external_prefix_cache_hits_total": 0.0}, "decode_sha": "cd99c8b0e7af", "golden_right": 5, "golden_total": 5}
+{"t": 1797445978.708, "kind": "memory", "label": "awake", "gpu_mib": [15636, 15636], "meminfo_mib": {"MemAvailable": 11999, "Cached": 21480, "AnonPages": 36596, "Shmem": 12421}}
+{"t": 1797445980.067, "kind": "sleep", "seconds": 1.36, "status": 200}
+{"t": 1797445980.091, "kind": "memory", "label": "asleep", "gpu_mib": [764, 764], "meminfo_mib": {"MemAvailable": 12002, "Cached": 21481, "AnonPages": 36597, "Shmem": 12421}}
+{"t": 1797445980.103, "kind": "suspend_requested"}
+{"t": 1797446029.897, "kind": "suspend", "t_request": 1797445980.103, "events": {"nvidia_suspend_start": 1797445980.13, "nvidia_suspend_end": 1797445980.187, "performing": 1797445980.225, "returned": 1797446029.55, "nvidia_resume_start": 1797446029.559, "nvidia_resume_end": 1797446029.582}, "xid_nvrm": 0, "warnings": 0}
+{"t": 1797446029.898, "kind": "disk", "window": "sleep to resume", "mib": {"nvme1n1": {"read": 0.0, "written": 0.0}, "nvme0n1": {"read": 10.9, "written": 630.0}}}
+{"t": 1797446031.12, "kind": "wake_up", "seconds": 1.22, "status": 200, "body": "{\"status\":\"awake\",\"tags\":null}"}
+{"t": 1797446031.12, "kind": "serving"}
+{"t": 1797446031.147, "kind": "memory", "label": "woken", "gpu_mib": [15428, 15428], "meminfo_mib": {"MemAvailable": 11902, "Cached": 21481, "AnonPages": 36620, "Shmem": 12421}}
+{"t": 1797446031.327, "kind": "chat", "label": "long-after", "ttft_s": 0.118, "total_s": 0.179, "prompt_tokens": 53233, "completion_tokens": 8, "decode_tps": 115.4, "sha": "3483094f5602", "text_head": "**01040**"}
+{"t": 1797446034.969, "kind": "chat", "label": "decode-after", "ttft_s": 0.067, "total_s": 3.64, "prompt_tokens": 41, "completion_tokens": 512, "decode_tps": 143.0, "sha": "cd99c8b0e7af", "text_head": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 1"}
+{"t": 1797446035.047, "kind": "chat", "label": "golden-after", "ttft_s": 0.05, "total_s": 0.078, "prompt_tokens": 39, "completion_tokens": 4, "decode_tps": 106.9, "sha": "a934c244755c", "text_head": "391"}
+{"t": 1797446035.139, "kind": "chat", "label": "golden-after", "ttft_s": 0.063, "total_s": 0.091, "prompt_tokens": 35, "completion_tokens": 4, "decode_tps": 107.5, "sha": "bb866952a867", "text_head": "Sofia"}
+{"t": 1797446035.23, "kind": "chat", "label": "golden-after", "ttft_s": 0.063, "total_s": 0.091, "prompt_tokens": 42, "completion_tokens": 4, "decode_tps": 106.8, "sha": "62e66f3e9936", "text_head": "643"}
+{"t": 1797446035.322, "kind": "chat", "label": "golden-after", "ttft_s": 0.063, "total_s": 0.091, "prompt_tokens": 41, "completion_tokens": 5, "decode_tps": 144.1, "sha": "e39eef82f61b", "text_head": "1024"}
+{"t": 1797446035.399, "kind": "chat", "label": "golden-after", "ttft_s": 0.064, "total_s": 0.078, "prompt_tokens": 36, "completion_tokens": 3, "decode_tps": 142.5, "sha": "6a7367ef7970", "text_head": "Mercury"}
+{"t": 1797446035.399, "kind": "checks", "when": "after", "long_right": true, "long_prefix_hits": {"prefix_cache_hits_total": 0.0, "external_prefix_cache_hits_total": 52800.0}, "decode_sha": "cd99c8b0e7af", "golden_right": 5, "golden_total": 5}
+{"t": 1797446055.4, "kind": "cycle", "n": 5}
+{"t": 1797446055.639, "kind": "chat", "label": "long-before", "ttft_s": 0.118, "total_s": 0.234, "prompt_tokens": 53233, "completion_tokens": 16, "decode_tps": 128.3, "sha": "32f7bbe0f4ba", "text_head": "**01040** (sensor 70 read 10"}
+{"t": 1797446059.266, "kind": "chat", "label": "decode-before", "ttft_s": 0.05, "total_s": 3.626, "prompt_tokens": 41, "completion_tokens": 512, "decode_tps": 142.9, "sha": "cd99c8b0e7af", "text_head": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 1"}
+{"t": 1797446059.344, "kind": "chat", "label": "golden-before", "ttft_s": 0.051, "total_s": 0.079, "prompt_tokens": 39, "completion_tokens": 4, "decode_tps": 107.5, "sha": "a934c244755c", "text_head": "391"}
+{"t": 1797446059.436, "kind": "chat", "label": "golden-before", "ttft_s": 0.064, "total_s": 0.092, "prompt_tokens": 35, "completion_tokens": 4, "decode_tps": 106.7, "sha": "bb866952a867", "text_head": "Sofia"}
+{"t": 1797446059.528, "kind": "chat", "label": "golden-before", "ttft_s": 0.064, "total_s": 0.092, "prompt_tokens": 42, "completion_tokens": 4, "decode_tps": 106.5, "sha": "62e66f3e9936", "text_head": "643"}
+{"t": 1797446059.62, "kind": "chat", "label": "golden-before", "ttft_s": 0.063, "total_s": 0.091, "prompt_tokens": 41, "completion_tokens": 5, "decode_tps": 144.0, "sha": "e39eef82f61b", "text_head": "1024"}
+{"t": 1797446059.697, "kind": "chat", "label": "golden-before", "ttft_s": 0.063, "total_s": 0.077, "prompt_tokens": 36, "completion_tokens": 3, "decode_tps": 143.1, "sha": "6a7367ef7970", "text_head": "Mercury"}
+{"t": 1797446059.697, "kind": "checks", "when": "before", "long_right": true, "long_prefix_hits": {"prefix_cache_hits_total": 52800.0, "external_prefix_cache_hits_total": 0.0}, "decode_sha": "cd99c8b0e7af", "golden_right": 5, "golden_total": 5}
+{"t": 1797446059.721, "kind": "memory", "label": "awake", "gpu_mib": [15636, 15636], "meminfo_mib": {"MemAvailable": 12005, "Cached": 21483, "AnonPages": 36598, "Shmem": 12421}}
+{"t": 1797446061.082, "kind": "sleep", "seconds": 1.36, "status": 200}
+{"t": 1797446061.106, "kind": "memory", "label": "asleep", "gpu_mib": [764, 764], "meminfo_mib": {"MemAvailable": 12017, "Cached": 21483, "AnonPages": 36597, "Shmem": 12421}}
+{"t": 1797446061.116, "kind": "suspend_requested"}
+{"t": 1797446111.845, "kind": "suspend", "t_request": 1797446061.116, "events": {"nvidia_suspend_start": 1797446061.149, "nvidia_suspend_end": 1797446061.195, "performing": 1797446061.226, "returned": 1797446111.494, "nvidia_resume_start": 1797446111.503, "nvidia_resume_end": 1797446111.524}, "xid_nvrm": 0, "warnings": 0}
+{"t": 1797446111.845, "kind": "disk", "window": "sleep to resume", "mib": {"nvme1n1": {"read": 0.0, "written": 0.0}, "nvme0n1": {"read": 10.9, "written": 630.0}}}
+{"t": 1797446113.065, "kind": "wake_up", "seconds": 1.22, "status": 200, "body": "{\"status\":\"awake\",\"tags\":null}"}
+{"t": 1797446113.065, "kind": "serving"}
+{"t": 1797446113.092, "kind": "memory", "label": "woken", "gpu_mib": [15428, 15428], "meminfo_mib": {"MemAvailable": 11896, "Cached": 21484, "AnonPages": 36620, "Shmem": 12421}}
+{"t": 1797446113.343, "kind": "chat", "label": "long-after", "ttft_s": 0.118, "total_s": 0.25, "prompt_tokens": 53233, "completion_tokens": 16, "decode_tps": 114.3, "sha": "eeb13c43b2d3", "text_head": "**Record 00393** \u2014 sensor 5 read **9"}
+{"t": 1797446116.984, "kind": "chat", "label": "decode-after", "ttft_s": 0.063, "total_s": 3.639, "prompt_tokens": 41, "completion_tokens": 512, "decode_tps": 142.9, "sha": "cd99c8b0e7af", "text_head": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 1"}
+{"t": 1797446117.064, "kind": "chat", "label": "golden-after", "ttft_s": 0.051, "total_s": 0.08, "prompt_tokens": 39, "completion_tokens": 4, "decode_tps": 105.9, "sha": "a934c244755c", "text_head": "391"}
+{"t": 1797446117.156, "kind": "chat", "label": "golden-after", "ttft_s": 0.064, "total_s": 0.092, "prompt_tokens": 35, "completion_tokens": 4, "decode_tps": 107.0, "sha": "bb866952a867", "text_head": "Sofia"}
+{"t": 1797446117.248, "kind": "chat", "label": "golden-after", "ttft_s": 0.063, "total_s": 0.091, "prompt_tokens": 42, "completion_tokens": 4, "decode_tps": 106.6, "sha": "62e66f3e9936", "text_head": "643"}
+{"t": 1797446117.339, "kind": "chat", "label": "golden-after", "ttft_s": 0.063, "total_s": 0.091, "prompt_tokens": 41, "completion_tokens": 5, "decode_tps": 142.7, "sha": "e39eef82f61b", "text_head": "1024"}
+{"t": 1797446117.416, "kind": "chat", "label": "golden-after", "ttft_s": 0.063, "total_s": 0.077, "prompt_tokens": 36, "completion_tokens": 3, "decode_tps": 142.4, "sha": "6a7367ef7970", "text_head": "Mercury"}
+{"t": 1797446117.416, "kind": "checks", "when": "after", "long_right": false, "long_prefix_hits": {"prefix_cache_hits_total": 0.0, "external_prefix_cache_hits_total": 52800.0}, "decode_sha": "cd99c8b0e7af", "golden_right": 5, "golden_total": 5}
+{"t": 1797446117.416, "kind": "done"}

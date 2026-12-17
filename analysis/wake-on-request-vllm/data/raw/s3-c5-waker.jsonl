@@ -1,0 +1,17 @@
+{"t": 1797445645.242, "kind": "armed", "node": "alpha", "cycles": 5}
+{"t": 1797445743.942, "kind": "down", "cycle": 1}
+{"t": 1797445773.942, "kind": "magic_packet", "cycle": 1}
+{"t": 1797445789.562, "kind": "port", "cycle": 1, "seconds_after_packet": 15.6}
+{"t": 1797445825.131, "kind": "down", "cycle": 2}
+{"t": 1797445855.131, "kind": "magic_packet", "cycle": 2}
+{"t": 1797445869.9, "kind": "port", "cycle": 2, "seconds_after_packet": 14.8}
+{"t": 1797445905.968, "kind": "down", "cycle": 3}
+{"t": 1797445935.968, "kind": "magic_packet", "cycle": 3}
+{"t": 1797445950.62, "kind": "port", "cycle": 3, "seconds_after_packet": 14.7}
+{"t": 1797445987.188, "kind": "down", "cycle": 4}
+{"t": 1797446017.188, "kind": "magic_packet", "cycle": 4}
+{"t": 1797446032.323, "kind": "port", "cycle": 4, "seconds_after_packet": 15.1}
+{"t": 1797446068.393, "kind": "down", "cycle": 5}
+{"t": 1797446098.393, "kind": "magic_packet", "cycle": 5}
+{"t": 1797446113.07, "kind": "port", "cycle": 5, "seconds_after_packet": 14.7}
+{"t": 1797446113.071, "kind": "done"}

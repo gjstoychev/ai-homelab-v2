@@ -1,0 +1,29 @@
+# The node's power manager. Installed by install.sh.
+[Unit]
+Description=Sleep the node when idle (vLLM sleep mode + S3)
+After=docker.service network-online.target
+Wants=docker.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/node-power/node-power.py
+Restart=on-failure
+RestartSec=30
+SyslogIdentifier=node-power
+RuntimeDirectory=node-power
+RuntimeDirectoryMode=0755
+# Root: it runs `systemctl suspend` and `docker exec`. What it does not need is closed.
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+# docker exec connects to the Docker socket, read-only under ProtectSystem=strict without this
+ReadWritePaths=/run/docker.sock
+
+[Install]
+WantedBy=multi-user.target

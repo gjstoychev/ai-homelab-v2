@@ -1,0 +1,12 @@
+# The wake-on-connect proxy on the control plane (wake-proxy.py). Installed to /etc/wake-proxy/wake-proxy.toml by
+# install.sh. Point the gateway's backend URL at listen_host:listen_port instead of the node.
+# listen_host: this machine's address that the gateway reaches (here the gateway's Docker network, a fixed bridge
+# address; the proxy binds before the bridge exists). Let only the gateway reach the port (firewall).
+listen_host = "172.30.0.1"
+
+[nodes.node1]
+listen_port = 18000
+upstream = "node1:8000"                         # the node's vLLM (or a forwarder in front of it)
+metrics_url = "http://node1:8000/metrics"       # read for vllm:engine_sleep_state; monitoring reads it directly too
+mac = "00:11:22:33:44:55"                       # the node's NIC with Wake-on-LAN on (ethtool -s <nic> wol g)
+iface = "eno1"                                  # the magic packet goes to this interface's broadcast address

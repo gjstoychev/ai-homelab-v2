@@ -1,0 +1,30 @@
+# The wake-on-connect proxy. Installed by install.sh.
+[Unit]
+Description=Wake-on-connect proxy from the gateway to the nodes' vLLM
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/wake-proxy/wake-proxy.py /etc/wake-proxy/wake-proxy.toml
+Restart=on-failure
+RestartSec=5
+SyslogIdentifier=wake-proxy
+# No privileges needed: TCP on an unprivileged port, a UDP broadcast, HTTP to the node.
+DynamicUser=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

@@ -47,6 +47,8 @@ answers. `tools/to-csv.py` joins both into `data/cycles.csv`.
 | `data/v1-models-requests.log` | every `GET /v1/models` vLLM served 2026-12-17 15:26-16:21 UTC, client addresses dropped: batches of 7 every 10 min (x0:03) are the gateway's LiteLLM (7 deployments), batches of 5 (x6:52) a second LiteLLM on the node itself |
 | `data/raw/` | the scripts' lines as they ran (`<run>-node.jsonl`, `<run>-waker.jsonl`; one system log excerpt dropped from `s3-1-node.jsonl`) and the benchmark summaries (`bench-*.txt`) |
 | `recipes/<name>.args` | the vLLM arguments as they ran, comments dropped: first line the image, `NAME=value` lines are container environment variables, then one argument per line |
+| `examples/power-manager/` | the node's power manager as it runs (names and paths made generic): `node-power.py` (the idle rule, vLLM sleep over gRPC, `systemctl suspend`, wake after resume, the checkpoint and Docker network checks), `power.conf`, `node-power.service`, `install.sh` (`--check` runs the tests and one look without acting), `test_power.py`, `vllm-control.py`. Runs as root; standard library only |
+| `examples/wake-proxy/` | the wake-on-connect proxy as it runs: `wake-proxy.py`, an example `wake-proxy.toml` (placeholder node, port and MAC), `wake-proxy.service` (no privileges, `DynamicUser`), `install.sh`, `test_wake_proxy.py`. Standard library only (Python 3.11+) |
 | `tools/` | `sleep-cycle.py` (the node), `s3-cycle.sh` (runs it with `--suspend`), `wake-node.py` (the waker), `vllm-control.py` (gRPC client for `Sleep`, `WakeUp`, `IsSleeping`; run inside the vLLM container, which has `grpcio`), `kvoff-bench.sh` (the load), `to-csv.py`. Standard library only, except `vllm-control.py` |
 
 Which recipe each run used:

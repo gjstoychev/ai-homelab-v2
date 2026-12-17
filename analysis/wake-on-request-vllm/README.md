@@ -3,7 +3,7 @@
 A vLLM server on 2× RTX 5060 Ti 16 GB that suspends to RAM (S3) when idle and is woken by Wake-on-LAN on the next
 model request. Plain S3 makes the NVIDIA driver save all allocated VRAM to disk; vLLM's sleep mode (level 1) moves
 the weights, the CUDA graphs and the prefix cache to host RAM first, which S3 keeps powered. Measured 2026-12-16 and
-2026-12-17. The post: [Wake-on-request vLLM](https://gshell.dev/blog/wake-on-request-vllm/).
+2026-12-17. The post: [vLLM and suspend: 1-2 GB to disk per sleep instead of 31](https://gshell.dev/blog/wake-on-request-vllm/).
 
 ## The question
 

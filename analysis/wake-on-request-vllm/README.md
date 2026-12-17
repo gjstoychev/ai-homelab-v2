@@ -104,7 +104,8 @@ Which recipe each run used:
 
 `gpu-memory-samples.csv`, per card: generating (P1) 96-115 W; right after any activity (P1) 26-41 W; idle with the
 model loaded, from 60 s on (P8, `s3-idle`) 9.25-9.88 W. vLLM asleep without S3 for 2 minutes (P8) read 9.2-9.8 W by
-hand (not in a file). Sleep mode by itself saves nothing; S3 turns the cards off.
+hand (not in a file). Sleep mode by itself does not lower the cards' draw (they reach P8 either way); S3 turns them
+off. The whole machine's draw was not measured.
 
 ## Results: the wake-on-connect proxy
 

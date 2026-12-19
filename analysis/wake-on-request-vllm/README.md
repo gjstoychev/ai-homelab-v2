@@ -3,7 +3,7 @@
 A vLLM server on 2× RTX 5060 Ti 16 GB that suspends to RAM (S3) when idle and is woken by Wake-on-LAN on the next
 model request. Plain S3 makes the NVIDIA driver save all allocated VRAM to disk; vLLM's sleep mode (level 1) moves
 the weights, the CUDA graphs and the prefix cache to host RAM first, which S3 keeps powered. Measured 2026-12-16 and
-2026-12-17. The post: [vLLM and suspend: 1-2 GB to disk per sleep instead of 31](https://gshell.dev/blog/wake-on-request-vllm/).
+2026-12-17; wall power 2026-12-19. The post: [vLLM and suspend: 1-2 GB to disk per sleep instead of 31](https://gshell.dev/blog/wake-on-request-vllm/).
 
 ## The question
 
@@ -33,7 +33,8 @@ answers. `tools/to-csv.py` joins both into `data/cycles.csv`.
   (`data/systemd-suspend.csv`). Kernel lines around S3 are flushed after resume with shifted times, and "Performing
   sleep operation" is logged before the driver saves VRAM, so neither is used.
 - Times between the two machines use both clocks (NTP on both).
-- GPU draw is `nvidia-smi`, not wall power.
+- GPU draw is `nvidia-smi`. Wall power (2026-12-19) is a TP-Link Tapo P110 plug with only the node on it, read over
+  the LAN once a second (`tools/plug-log.py`, python-kasa 0.13.0); consumer grade, not calibrated.
 
 ## Files
 
@@ -46,10 +47,12 @@ answers. `tools/to-csv.py` joins both into `data/cycles.csv`.
 | `data/wake-proxy.log` | the wake-on-connect proxy's own lines (`wake`, `awake after_s=`, `wake failed`), 2026-12-16 and 17, EET |
 | `data/v1-models-requests.log` | every `GET /v1/models` vLLM served 2026-12-17 15:26-16:21 UTC, client addresses dropped: batches of 7 every 10 min (x0:03) are the gateway's LiteLLM (7 deployments), batches of 5 (x6:52) a second LiteLLM on the node itself |
 | `data/raw/` | the scripts' lines as they ran (`<run>-node.jsonl`, `<run>-waker.jsonl`; one system log excerpt dropped from `s3-1-node.jsonl`) and the benchmark summaries (`bench-*.txt`) |
+| `data/wall-power.csv` | wall power per state and load phase (mean, median, min, max, Wh), the GPUs' share, the rest, output t/s and wall joules per output token; made by `tools/wall-summary.py data/raw/wall`, which writes it next to the raw files |
+| `data/raw/wall/` | the plug's readings, one JSON line a second (`os-idle-no-model`, `stack-up`, `f15-idle-then-sleep`: idle with the model, the power manager's own sleep and S3; `evening`: the wake, the load phases and S5), `windows.csv` (which seconds make which state), `events.jsonl` and `bench.jsonl` (the load phases), `wall-gpu-*.csv` (nvidia-smi each second during them). Times EET |
 | `recipes/<name>.args` | the vLLM arguments as they ran, comments dropped: first line the image, `NAME=value` lines are container environment variables, then one argument per line |
 | `examples/power-manager/` | the node's power manager as it runs (names and paths made generic): `node-power.py` (the idle rule, vLLM sleep over gRPC, `systemctl suspend`, wake after resume, the checkpoint and Docker network checks), `power.conf`, `node-power.service`, `install.sh` (`--check` runs the tests and one look without acting), `test_power.py`, `vllm-control.py`. Runs as root; standard library only |
 | `examples/wake-proxy/` | the wake-on-connect proxy as it runs: `wake-proxy.py`, an example `wake-proxy.toml` (placeholder node, port and MAC), `wake-proxy.service` (no privileges, `DynamicUser`), `install.sh`, `test_wake_proxy.py`. Standard library only (Python 3.11+) |
-| `tools/` | `sleep-cycle.py` (the node), `s3-cycle.sh` (runs it with `--suspend`), `wake-node.py` (the waker), `vllm-control.py` (gRPC client for `Sleep`, `WakeUp`, `IsSleeping`; run inside the vLLM container, which has `grpcio`), `kvoff-bench.sh` (the load), `to-csv.py`. Standard library only, except `vllm-control.py` |
+| `tools/` | `sleep-cycle.py` (the node), `s3-cycle.sh` (runs it with `--suspend`), `wake-node.py` (the waker), `vllm-control.py` (gRPC client for `Sleep`, `WakeUp`, `IsSleeping`; run inside the vLLM container, which has `grpcio`), `kvoff-bench.sh` (the load), `to-csv.py`, `plug-log.py` (the plug; needs python-kasa), `wall-bench.sh` (the load in phases, with events and GPU draw), `wall-summary.py`. Standard library only, except `vllm-control.py` and `plug-log.py` |
 
 Which recipe each run used:
 
@@ -105,7 +108,34 @@ Which recipe each run used:
 `gpu-memory-samples.csv`, per card: generating (P1) 96-115 W; right after any activity (P1) 26-41 W; idle with the
 model loaded, from 60 s on (P8, `s3-idle`) 9.25-9.88 W. vLLM asleep without S3 for 2 minutes (P8) read 9.2-9.8 W by
 hand (not in a file). Sleep mode by itself does not lower the cards' draw (they reach P8 either way); S3 turns them
-off. The whole machine's draw was not measured.
+off. The whole machine's draw: next section.
+
+## Results: wall power
+
+`data/wall-power.csv`, 2026-12-19, the configuration in use (`sleep-kvoff16-grpc.args`) with the power manager
+sleeping and waking the node by itself; the load is `kvoff-bench.sh`'s, each phase twice (`tools/wall-bench.sh`).
+
+| State | Wall, mean | Wall, max | GPUs, both | Output | Wall J per output token |
+|---|---|---|---|---|---|
+| Off (S5, Wake-on-LAN armed), 123 s | 5.7 W | 6.2 W | | | |
+| S3, vLLM asleep, 197 s | 8.7 W | 9.2 W | off | | |
+| Idle, stack down, 119 s | 75.4 W | 89.5 W | 18.5 W (one reading) | | |
+| Idle, model loaded, settled, 350 s | 85.0 W | 91.4 W | 19.0 W (one reading) | | |
+| Idle in the 20 s pauses right after load | 132.7 W | 139.8 W | 55.2 W | | |
+| Loading the model (vLLM start to ready), 142 s | 193.3 W | 378.1 W | | | |
+| Going to sleep (vLLM sleep + suspend), 11 s | 130.1 W | 217.5 W | | | |
+| Waking (packet to idle again), 34 s | 130.5 W | 231.2 W | | | |
+| 1 session (two runs) | 363.6 / 350.5 W | 424.1 W | 212.9 / 199.8 W | 103.0 / 110.0 t/s | 3.53 / 3.19 |
+| 4 sessions (two runs) | 379.3 / 378.2 W | 435.1 W | 226.5 / 225.6 W | 227.5 / 233.5 t/s | 1.67 / 1.62 |
+| 4 long sessions (two runs) | 391.9 / 391.5 W | 440.1 W | 237.0 / 237.1 W | 123.7 / 124.4 t/s | 3.17 / 3.15 |
+
+- Load rows are means over the run, prefill and the pauses between turns included. Per card under the 4-session
+  and long phases: 100.6 and 107.1 W on average, 135.5 W at most (P1).
+- A sleep-and-wake round trip uses 0.57 Wh more than the same 45 s idle at 85 W; at 76 W saved in S3 that is 27 s
+  of sleep.
+- Idle with the model loaded draws ~10 W more than with the stack down, with both GPUs in P8 at the same draw;
+  where the 10 W go was not traced.
+- The plug refreshes its reading every ~1-1.5 s: consecutive lines often repeat, and short peaks are caught roughly.
 
 ## Results: the wake-on-connect proxy
 
@@ -125,4 +155,5 @@ node sleeps, sends the magic packet every 10 s and passes the bytes on once `/me
   frontend; other vLLM builds may only have dev mode's HTTP routes.
 - Plain S3 ran twice, vLLM asleep + S3 ten times; the KV offload benchmark once per size (the 16 GiB single-session
   run three times).
-- No wall power: not the purpose, and no meter.
+- Wall power from one uncalibrated consumer plug, one evening; the idle rows with the GPUs' draw from a single
+  `nvidia-smi` reading each.

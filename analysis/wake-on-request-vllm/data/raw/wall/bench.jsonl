@@ -1,0 +1,7 @@
+{"label": "wall-warmup", "wall_s": 11.5, "aggregate_output_tps": 34.7, "decode_tps_median": 87.8, "errors": 0}
+{"label": "wall-s1-1", "wall_s": 31.1, "aggregate_output_tps": 103.0, "decode_tps_median": 129.8, "errors": 0}
+{"label": "wall-s1-2", "wall_s": 29.1, "aggregate_output_tps": 110.0, "decode_tps_median": 138.2, "errors": 0}
+{"label": "wall-s4-1", "wall_s": 56.3, "aggregate_output_tps": 227.5, "decode_tps_median": 67.2, "errors": 0}
+{"label": "wall-s4-2", "wall_s": 54.8, "aggregate_output_tps": 233.5, "decode_tps_median": 69.2, "errors": 0}
+{"label": "wall-long4-1", "wall_s": 103.5, "aggregate_output_tps": 123.7, "decode_tps_median": 52.0, "errors": 0}
+{"label": "wall-long4-2", "wall_s": 102.9, "aggregate_output_tps": 124.4, "decode_tps_median": 50.1, "errors": 0}

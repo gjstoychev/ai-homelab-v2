@@ -1,0 +1,18 @@
+{"ts": "2026-12-19T20:25:20.617+02:00", "event": "S3 (logger evening started)"}
+{"ts": "2026-12-19T20:25:20.645+02:00", "event": "magic packet from the laptop"}
+{"ts": "2026-12-19T20:25:35.876+02:00", "event": "SSH answers"}
+{"ts": "2026-12-19T20:26:48+0200", "event": "start wall-warmup"}
+{"ts": "2026-12-19T20:27:02+0200", "event": "end wall-warmup"}
+{"ts": "2026-12-19T20:27:22+0200", "event": "start wall-s1-1"}
+{"ts": "2026-12-19T20:27:53+0200", "event": "end wall-s1-1"}
+{"ts": "2026-12-19T20:28:13+0200", "event": "start wall-s1-2"}
+{"ts": "2026-12-19T20:28:44+0200", "event": "end wall-s1-2"}
+{"ts": "2026-12-19T20:29:04+0200", "event": "start wall-s4-1"}
+{"ts": "2026-12-19T20:30:01+0200", "event": "end wall-s4-1"}
+{"ts": "2026-12-19T20:30:21+0200", "event": "start wall-s4-2"}
+{"ts": "2026-12-19T20:31:18+0200", "event": "end wall-s4-2"}
+{"ts": "2026-12-19T20:31:38+0200", "event": "start wall-long4-1"}
+{"ts": "2026-12-19T20:33:23+0200", "event": "end wall-long4-1"}
+{"ts": "2026-12-19T20:33:43+0200", "event": "start wall-long4-2"}
+{"ts": "2026-12-19T20:35:28+0200", "event": "end wall-long4-2"}
+{"ts": "2026-12-19T20:35:48+0200", "event": "bench done"}

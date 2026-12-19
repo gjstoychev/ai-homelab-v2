@@ -1,0 +1,8 @@
+state,file,start,end,gpus_w,note
+S5 (off; Wake-on-LAN armed),evening.jsonl,20:38:45,20:40:47,,after `sudo poweroff` at ~20:38:16
+S3 (vLLM asleep),f15-idle-then-sleep.jsonl,20:21:30,20:24:46,0,GPUs unpowered in S3
+"Idle, no model (OS only, stack down)",os-idle-no-model.jsonl,20:00:20,20:02:19,18.5,one nvidia-smi reading (8.92 + 9.55 W) at ~20:00
+"Idle, model loaded (vLLM awake, settled)",f15-idle-then-sleep.jsonl,20:15:00,20:20:50,19.0,one nvidia-smi reading (9.17 + 9.82 W) at 20:11:30; the same at 20:26:47 in wall-gpu
+Loading the model (make up: vLLM start to ready),stack-up.jsonl,20:02:58,20:05:20,,
+"Going to sleep (vLLM sleep, then suspend)",f15-idle-then-sleep.jsonl,20:21:14,20:21:24,,power manager: vllm_sleep_s=3.88 at 20:21:16
+Waking (magic packet to idle again),evening.jsonl,20:25:22,20:25:55,,packet 20:25:20.6; SSH 20:25:35.9; vllm_wake_s=1.47 at 20:25:35
